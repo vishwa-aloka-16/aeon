@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tour Detail — AEON Travels & Tours</title>
+  <link rel="stylesheet" href="./assets/css/output.css">
+  <style>
+    /* ── PAGE EXTRAS ── */
+    body {    
+      background: #f5f5f5; }
+
+    /* ── BREADCRUMB ── */
+    .td-breadcrumb {
+      display:flex; align-items:center; gap:.4rem;
+      padding:1rem 1.5rem .5rem; font-size:.82rem; color:#6b7280;
+    }
+    .td-breadcrumb a { color:#6b7280; text-decoration:none; display:flex; align-items:center; gap:.25rem; }
+    .td-breadcrumb a:hover { color:#219a00; }
+    .td-breadcrumb .active { color:#111; font-weight:600; }
+    .td-breadcrumb .sep { color:#9ca3af; }
+
+    /* ── LAYOUT ── */
+    .td-layout {
+      display:grid;
+      grid-template-columns:1fr 340px;
+      gap:1.5rem;
+      max-width:1300px;
+      margin:0 auto;
+      padding:0 1.5rem 4rem;
+    }
+    @media(max-width:960px){ .td-layout{ grid-template-columns:1fr; } }
+
+    /* ── TITLE ── */
+    .td-title { font-size:clamp(1.6rem,4vw,2.4rem); font-weight:900; line-height:1.1; margin-bottom:1.25rem; }
+    .td-title span { font-weight:300; }
+
+    /* ── HERO GALLERY SLIDER ── */
+    .td-gallery { position:relative; border-radius:1.25rem; overflow:hidden; background:#e5e7eb; margin-bottom:1.5rem; }
+    .td-gallery-track { display:flex; transition:transform .4s ease; }
+    .td-gallery-slide { flex:0 0 100%; }
+    .td-gallery-slide img { width:100%; height:420px; object-fit:cover; display:block; }
+    @media(max-width:640px){ .td-gallery-slide img{ height:260px; } }
+    .td-gallery-dots {
+      display:flex; justify-content:center; gap:.4rem;
+      padding:.75rem 0 .25rem;
+    }
+    .td-gallery-dot {
+      width:8px; height:8px; border-radius:50%;
+      background:#d1d5db; border:none; cursor:pointer; padding:0;
+      transition:background .2s, transform .2s;
+    }
+    .td-gallery-dot.active { background:#219a00; transform:scale(1.3); }
+    .td-gallery-arrow {
+      position:absolute; top:50%; transform:translateY(-50%);
+      background:rgba(255,255,255,.85); border:none; border-radius:50%;
+      width:38px; height:38px; cursor:pointer; display:flex;
+      align-items:center; justify-content:center;
+      box-shadow:0 2px 10px rgba(0,0,0,.15);
+      transition:background .2s;
+      z-index:5;
+    }
+    .td-gallery-arrow:hover { background:#fff; }
+    .td-gallery-prev { left:.75rem; }
+    .td-gallery-next { right:.75rem; }
+
+    /* ── SUMMARY CARD ── */
+    .td-summary-card {
+      background:#eef4ff; border-radius:1.25rem; padding:1.5rem;
+      margin-bottom:1.5rem;
+    }
+    .td-suitable {
+      display:flex; align-items:center; gap:.4rem;
+      font-size:.85rem; color:#374151; margin-bottom:.75rem;
+    }
+    .td-suitable svg { color:#219a00; }
+    .td-suitable strong { color:#111; }
+    .td-summary-card h2 { font-size:1.6rem; font-weight:900; margin-bottom:.75rem; }
+    .td-summary-text { font-size:.9rem; color:#4b5563; line-height:1.7; }
+
+    /* inclusions grid */
+    .td-inclusions-grid { display:grid; grid-template-columns:1fr 1fr; gap:.5rem .75rem; margin-top:1rem; }
+    .td-inclusion-item {
+      display:flex; align-items:center; gap:.4rem;
+      font-size:.85rem; color:#374151;
+    }
+    .td-inclusion-item svg { color:#219a00; flex-shrink:0; }
+
+    /* themes */
+    .td-themes { margin-top:1.25rem; }
+    .td-themes h3 { font-size:1rem; font-weight:700; margin-bottom:.6rem; }
+    .td-theme-list { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .td-theme-chip {
+      display:flex; align-items:center; gap:.35rem;
+      font-size:.82rem; color:#219a00; font-weight:600;
+    }
+
+    /* cities */
+    .td-cities { margin-top:1.25rem; }
+    .td-cities h3 { font-size:1rem; font-weight:700; margin-bottom:.3rem; display:inline-flex; align-items:center; gap:.5rem; }
+    .td-cities-badge {
+      display:inline-flex; align-items:center; justify-content:center;
+      background:#219a00; color:#fff; border-radius:.35rem;
+      font-size:.75rem; font-weight:700; padding:2px 7px;
+    }
+    .td-cities-list { font-size:.87rem; color:#6b7280; margin-top:.25rem; }
+
+    /* dest/type row */
+    .td-dest-row {
+      display:flex; gap:2rem; flex-wrap:wrap;
+      margin-top:1.25rem; padding-top:1.25rem;
+      border-top:1px solid #d1d5db;
+    }
+    .td-dest-item label { font-size:.75rem; color:#9ca3af; display:block; margin-bottom:.3rem; }
+    .td-dest-country {
+      display:flex; align-items:center; gap:.5rem;
+      font-size:.95rem; font-weight:600; color:#219a00;
+    }
+    .td-dest-country img { width:22px; height:22px; border-radius:50%; object-fit:cover; }
+    .td-type-badge {
+      display:inline-block; background:#f0f9ec;
+      color:#219a00; font-size:.85rem; font-weight:600;
+      padding:.3rem .9rem; border-radius:.5rem;
+    }
+
+    /* ── ITINERARY ── */
+    .td-itinerary { margin-bottom:1.5rem; }
+
+    .td-day-accordion {
+      border-bottom:1px solid #e5e7eb;
+      background:#fff; border-radius:.5rem; margin-bottom:.5rem;
+      overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,.04);
+    }
+    .td-day-header {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:.9rem 1.25rem; cursor:pointer; user-select:none;
+      gap:1rem;
+    }
+    .td-day-header-left { display:flex; align-items:center; gap:.6rem; }
+    .td-day-dot { width:12px; height:12px; background:#219a00; border-radius:50%; flex-shrink:0; }
+    .td-day-label { font-size:.8rem; color:#9ca3af; font-weight:500; }
+    .td-day-city { font-size:1rem; font-weight:800; color:#111; }
+    .td-day-chevron { color:#9ca3af; transition:transform .3s; flex-shrink:0; }
+    .td-day-accordion.open .td-day-chevron { transform:rotate(180deg); }
+
+    .td-day-body { display:none; padding:0 1.25rem 1.25rem; }
+    .td-day-accordion.open .td-day-body { display:block; }
+
+    .td-day-desc { font-size:.875rem; color:#4b5563; line-height:1.7; margin-bottom:1rem; }
+
+    .td-day-img { width:100%; height:220px; object-fit:cover; border-radius:.9rem; margin-bottom:1rem; display:block; }
+
+    .td-day-activities-box {
+      background:#f9fafb; border-radius:.75rem; padding:.9rem 1rem;
+      margin-bottom:1rem;
+    }
+    .td-day-activities-title { font-size:.9rem; font-weight:700; margin-bottom:.5rem; }
+    .td-day-activities-list { list-style:none; }
+    .td-day-activities-list li {
+      font-size:.84rem; color:#6b7280; padding:.25rem 0;
+      display:flex; align-items:center; gap:.5rem;
+    }
+    .td-day-activities-list li::before {
+      content:""; width:7px; height:7px; border-radius:50%;
+      background:#9ca3af; flex-shrink:0;
+    }
+
+    /* highlights photo grid */
+    .td-highlights-title { font-size:.9rem; font-weight:700; margin-bottom:.6rem; }
+    .td-highlights-grid {
+      display:grid; grid-template-columns:1fr 1fr; gap:.5rem;
+    }
+    .td-highlight-wrap { position:relative; }
+    .td-highlight-wrap img { width:100%; height:130px; object-fit:cover; border-radius:.65rem; display:block; }
+    .td-highlight-caption {
+      font-size:.72rem; color:#6b7280; text-align:center; margin-top:.25rem;
+    }
+
+    /* day logistics */
+    .td-day-logistics {
+      background:#f9fafb; border-radius:.75rem; padding:.9rem 1rem;
+      margin-top:1rem; display:flex; flex-direction:column; gap:.5rem;
+    }
+    .td-logistics-item {
+      display:flex; align-items:center; gap:.6rem;
+      font-size:.83rem; color:#4b5563;
+    }
+    .td-logistics-item svg { color:#9ca3af; flex-shrink:0; }
+
+    /* ── TOUR MAP ── */
+    .td-map-section { margin-bottom:1.5rem; }
+    .td-map-section h2 { font-size:1.25rem; font-weight:700; margin-bottom:.75rem; }
+    .td-map-placeholder {
+      background:#dbeafe; border-radius:1rem; overflow:hidden;
+      height:260px; display:flex; align-items:center; justify-content:center;
+      position:relative;
+    }
+    .td-map-placeholder iframe {
+      width:100%; height:100%; border:none;
+    }
+    .td-map-city-list {
+      display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.75rem;
+    }
+    .td-map-city-chip {
+      background:#fff; border:1px solid #d1d5db; border-radius:9999px;
+      padding:.3rem .8rem; font-size:.78rem; color:#374151;
+      display:flex; align-items:center; gap:.3rem;
+    }
+    .td-map-city-chip span { color:#219a00; font-size:.75rem; }
+
+    /* ── INCLUSIONS TABS ── */
+    .td-tabs-section { margin-bottom:1.5rem; }
+    .td-tabs { display:flex; gap:.5rem; margin-bottom:1rem; flex-wrap:wrap; }
+    .td-tab {
+      padding:.5rem 1.25rem; border-radius:9999px; font-size:.88rem; font-weight:600;
+      cursor:pointer; border:1.5px solid #d1d5db; background:#fff; color:#6b7280;
+      transition:all .2s; font-family:"Raleway",sans-serif;
+    }
+    .td-tab.active { background:#111; color:#fff; border-color:#111; }
+    .td-tab-panel { display:none; }
+    .td-tab-panel.active { display:block; }
+    .td-check-list {
+      background:#fff; border-radius:1rem; padding:1.25rem;
+      box-shadow:0 2px 12px rgba(0,0,0,.05);
+    }
+    .td-check-list li {
+      display:flex; align-items:flex-start; gap:.6rem;
+      font-size:.875rem; color:#374151; padding:.35rem 0;
+      border-bottom:1px solid #f3f4f6;
+    }
+    .td-check-list li:last-child { border-bottom:none; }
+    .td-check-list li svg { flex-shrink:0; margin-top:2px; }
+    .td-cross-list li svg { color:#ef4444; }
+
+    /* ── PEOPLE SAY ── */
+    .td-reviews-section { margin-bottom:1.5rem; }
+    .td-reviews-header h2 { font-size:1.6rem; font-weight:400; margin-bottom:.25rem; }
+    .td-reviews-header h2 strong { font-weight:900; }
+    .td-reviews-header p { font-size:.85rem; color:#6b7280; margin-bottom:1rem; }
+    .td-review-tabs { display:flex; gap:.75rem; margin-bottom:1rem; flex-wrap:wrap; }
+    .td-review-tab-btn {
+      background:#111; color:#fff; border:none; border-radius:9999px;
+      padding:.5rem 1.25rem; font-size:.85rem; font-weight:600; cursor:pointer;
+      font-family:"Raleway",sans-serif;
+    }
+    .td-platforms { display:flex; gap:1.5rem; margin-bottom:1rem; flex-wrap:wrap; }
+    .td-platform { text-align:center; }
+    .td-platform-icon {
+      width:46px; height:46px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.2rem; font-weight:900; color:#fff; margin:0 auto .3rem;
+    }
+    .td-platform-icon.ta { background:#34d399; }
+    .td-platform-icon.g  { background:#ef4444; }
+    .td-platform-icon.fb { background:#3b82f6; }
+    .td-platform-label { font-size:.72rem; color:#9ca3af; }
+    .td-platform-count { font-size:1.3rem; font-weight:900; color:#111; }
+    .td-review-card {
+      background:#fff; border-radius:1.25rem; padding:1.25rem;
+      box-shadow:0 2px 12px rgba(0,0,0,.07); margin-bottom:1rem;
+    }
+    .td-reviewer { display:flex; align-items:center; gap:.75rem; margin-bottom:.75rem; }
+    .td-reviewer-avatar {
+      width:46px; height:46px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.1rem; font-weight:700; color:#fff; flex-shrink:0;
+      background:#219a00;
+    }
+    .td-reviewer-name { font-size:.9rem; font-weight:700; }
+    .td-reviewer-loc { font-size:.78rem; color:#9ca3af; }
+    .td-reviewer-date { font-size:.75rem; color:#9ca3af; }
+    .td-reviewer-stars { color:#f59e0b; font-size:.85rem; }
+    .td-review-text { font-size:.85rem; color:#4b5563; line-height:1.6; }
+    .td-review-more { color:#3b82f6; font-size:.83rem; cursor:pointer; margin-top:.3rem; display:block; }
+    .td-review-dots { display:flex; gap:.35rem; justify-content:center; margin-top:1rem; }
+    .td-review-dot { width:8px; height:8px; border-radius:50%; background:#d1d5db; border:none; cursor:pointer; padding:0; }
+    .td-review-dot.active { background:#111; }
+
+    /* ── PERSONALIZED CTA ── */
+    .td-personalized {
+      background:#f0fdf4; border-radius:1.25rem; padding:2rem 1.5rem;
+      margin-bottom:1.5rem; display:flex; align-items:flex-start; gap:1.5rem;
+      flex-wrap:wrap;
+    }
+    .td-personalized-text h2 { font-size:1.5rem; font-weight:400; line-height:1.3; margin-bottom:.6rem; }
+    .td-personalized-text h2 strong { font-weight:900; }
+    .td-personalized-text p { font-size:.85rem; color:#6b7280; line-height:1.6; margin-bottom:1rem; }
+    .btn-green-solid {
+      background:#219a00; color:#fff; border:none;
+      padding:.65rem 1.5rem; border-radius:9999px;
+      font-size:.9rem; font-weight:700; cursor:pointer;
+      font-family:"Raleway",sans-serif; transition:background .2s;
+    }
+    .btn-green-solid:hover { background:#177a00; }
+    .btn-black-solid {
+      background:#111; color:#fff; border:none;
+      padding:.65rem 1.5rem; border-radius:9999px;
+      font-size:.9rem; font-weight:700; cursor:pointer;
+      font-family:"Raleway",sans-serif; transition:background .2s;
+    }
+    .btn-black-solid:hover { background:#333; }
+    .td-personalized-card {
+      background:#fff; border-radius:1rem; padding:1.25rem;
+      flex:0 0 280px; box-shadow:0 2px 12px rgba(0,0,0,.06);
+    }
+    .td-personalized-card h3 { font-size:1rem; font-weight:700; margin-bottom:.4rem; }
+    .td-personalized-card p { font-size:.82rem; color:#6b7280; line-height:1.5; }
+    @media(max-width:640px){ .td-personalized-card{ flex:0 0 100%; } }
+
+    /* ── RELATED TOURS ── */
+    .td-related { margin-bottom:2rem; }
+    .td-related h2 { font-size:1.5rem; font-weight:400; margin-bottom:1rem; }
+    .td-related h2 strong { font-weight:900; }
+    .td-related-grid {
+      display:grid; grid-template-columns:repeat(4,1fr); gap:1rem;
+    }
+    @media(max-width:1100px){ .td-related-grid{ grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:580px){ .td-related-grid{ grid-template-columns:1fr; } }
+    .td-related-card {
+      background:#fff; border-radius:1.1rem; overflow:hidden;
+      box-shadow:0 2px 12px rgba(0,0,0,.06); cursor:pointer;
+      transition:transform .3s, box-shadow .3s;
+    }
+    .td-related-card:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(0,0,0,.12); }
+    .td-related-card img { width:100%; height:170px; object-fit:cover; display:block; }
+    .td-related-card-body { padding:.8rem 1rem 1rem; }
+    .td-related-card-meta {
+      display:flex; justify-content:space-between; align-items:center;
+      margin-bottom:.4rem;
+    }
+    .td-related-loc { display:flex; align-items:center; gap:.25rem; color:#005ea6; font-size:.78rem; font-weight:600; }
+    .td-related-type { font-size:.7rem; background:#f3f4f6; padding:2px 8px; border-radius:9999px; color:#6b7280; }
+    .td-related-title { font-size:.85rem; font-weight:700; margin-bottom:.4rem; line-height:1.3; }
+    .td-related-price-label { font-size:.68rem; color:#9ca3af; }
+    .td-related-price { font-size:.88rem; font-weight:800; }
+
+    /* ── STICKY SIDEBAR ── */
+    .td-sidebar { }
+    .td-sidebar-sticky {
+      position:sticky; top:80px;
+      display:flex; flex-direction:column; gap:1rem;
+    }
+
+    /* price card */
+    .td-price-card {
+      background:#fff; border-radius:1.25rem; padding:1.5rem;
+      box-shadow:0 4px 20px rgba(0,0,0,.08);
+    }
+    .td-price-duration { font-size:.8rem; color:#9ca3af; margin-bottom:.25rem; }
+    .td-price-duration strong { color:#374151; font-weight:600; }
+    .td-price-show-inc {
+      color:#3b82f6; font-size:.8rem; cursor:pointer;
+      text-decoration:underline; float:right; margin-top:-.5rem;
+    }
+    .td-price-amount { font-size:2.2rem; font-weight:900; color:#111; line-height:1; margin:.5rem 0 .15rem; }
+    .td-price-per { font-size:.8rem; color:#9ca3af; margin-bottom:1.25rem; }
+    .td-expert { display:flex; align-items:flex-start; gap:.75rem; margin-bottom:1.25rem; }
+    .td-expert-avatar {
+      width:48px; height:48px; border-radius:50%; overflow:hidden; flex-shrink:0;
+      background:#f3f4f6; display:flex; align-items:center; justify-content:center;
+      font-size:1.3rem;
+    }
+    .td-expert-avatar img { width:100%; height:100%; object-fit:cover; }
+    .td-expert-name { font-size:.9rem; font-weight:700; }
+    .td-expert-desc { font-size:.78rem; color:#6b7280; line-height:1.5; }
+    .td-expert-desc strong { color:#111; }
+    .td-price-cta {
+      width:100%; background:#219a00; color:#fff; border:none;
+      padding:.85rem; border-radius:9999px; font-size:1rem; font-weight:700;
+      cursor:pointer; font-family:"Raleway",sans-serif;
+      transition:background .2s, transform .2s; margin-bottom:.5rem;
+    }
+    .td-price-cta:hover { background:#177a00; transform:translateY(-1px); }
+    .td-price-note { font-size:.75rem; color:#9ca3af; text-align:center; }
+
+    /* loading */
+    .td-loading {
+      min-height:60vh; display:flex; align-items:center; justify-content:center;
+      font-size:1rem; color:#9ca3af;
+    }
+
+    /* error */
+    .td-error { text-align:center; padding:4rem 1rem; color:#9ca3af; }
+
+    @media(max-width:960px){
+      .td-sidebar-sticky { position:static; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── SIDE QUOTE OVERLAY ── -->
+  <div class="side-quote-overlay" id="sideQuoteOverlay"></div>
+
+  <!-- ── SIDE QUOTE PANEL ── -->
+  <div class="side-quote-panel" id="sideQuotePanel">
+    <div class="side-quote-header">
+      <h3>Get A <span>Quote</span></h3>
+      <button class="side-quote-close" id="sideQuoteClose">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form class="side-quote-form" id="sideQuoteForm">
+      <div><label>Your Name</label><input type="text" name="name" placeholder="John Smith"/></div>
+      <div><label>Email Address</label><input type="email" name="email" placeholder="john@example.com"/></div>
+      <div><label>Mobile Number</label><input type="tel" name="mobile" placeholder="+1 234 567 890"/></div>
+      <div><label>Destination</label><input type="text" name="destination" id="sqDestInput" placeholder="e.g. Ella, Sri Lanka"/></div>
+      <p class="side-quote-note">We will contact you within 24 hrs.</p>
+      <button type="submit" class="side-quote-submit">Submit Request</button>
+    </form>
+  </div>
+
+  <!-- ── FLOATING SIDE QUOTE BUTTON ── -->
+  <button class="side-quote-btn" id="sideQuoteBtn">Get a Quote</button>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <img src="/public/assets/images/logo-flower-aeon.png" alt="Logo" style="height:2rem;width:2rem"/>
+      <h1 class="nav-brand">AEON Travels &amp; Tours</h1>
+    </div>
+    <div class="nav-actions">
+      <a href="#" class="nav-icon-btn" title="Share">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M15.729 3.884c1.434-1.44 3.532-1.47 4.693-.304c1.164 1.168 1.133 3.28-.303 4.72l-2.423 2.433a.75.75 0 0 0 1.062 1.059l2.424-2.433c1.911-1.919 2.151-4.982.303-6.838c-1.85-1.857-4.907-1.615-6.82.304L9.819 7.692c-1.911 1.919-2.151 4.982-.303 6.837a.75.75 0 1 0 1.063-1.058c-1.164-1.168-1.132-3.28.303-4.72z"/><path fill="currentColor" d="M14.485 9.47a.75.75 0 0 0-1.063 1.06c1.164 1.168 1.133 3.279-.303 4.72l-4.847 4.866c-1.435 1.44-3.533 1.47-4.694.304c-1.164-1.168-1.132-3.28.303-4.72l2.424-2.433a.75.75 0 0 0-1.063-1.059l-2.424 2.433c-1.911 1.92-2.151 4.982-.303 6.838c1.85 1.858 4.907 1.615 6.82-.304l4.847-4.867c1.911-1.918 2.151-4.982.303-6.837"/></svg>
+      </a>
+      <a href="#" class="nav-icon-btn" title="Email">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12c0-3.771 0-5.657 1.172-6.828S6.229 4 10 4h4c3.771 0 5.657 0 6.828 1.172S22 8.229 22 12s0 5.657-1.172 6.828S17.771 20 14 20h-4c-3.771 0-5.657 0-6.828-1.172S2 15.771 2 12Z"/><path stroke-linecap="round" d="m6 8l2.159 1.8c1.837 1.53 2.755 2.295 3.841 2.295s2.005-.765 3.841-2.296L18 8"/></g></svg>
+      </a>
+      <a href="#" class="nav-icon-btn" title="Call">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M14 2s2.2.2 5 3s3 5 3 5m-7.793-4.464s.99.282 2.475 1.767s1.768 2.475 1.768 2.475m-8.412-4.462l.649 1.163c.585 1.05.35 2.426-.572 3.349c0 0-1.12 1.119.91 3.148c2.028 2.028 3.147.91 3.147.91c.923-.923 2.3-1.158 3.349-.573l1.163.65c1.585.884 1.772 3.106.379 4.5c-.837.836-1.863 1.488-2.996 1.53c-1.908.073-5.149-.41-8.4-3.66c-3.25-3.251-3.733-6.492-3.66-8.4c.043-1.133.694-2.159 1.53-2.996c1.394-1.393 3.616-1.206 4.5.38Z"/></svg>
+      </a>
+      <div class="currency-wrap">
+        <button id="currencyButton"><span id="currencyText">USD</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </button>
+        <div id="currencyDropdown"><ul style="padding:.25rem 0;list-style:none">
+          <li><a href="#" class="currency-item">USD</a></li>
+          <li><a href="#" class="currency-item">EUR</a></li>
+          <li><a href="#" class="currency-item">LKR</a></li>
+          <li><a href="#" class="currency-item">GBP</a></li>
+        </ul></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE DRAWER -->
+  <div class="nav-drawer" id="navDrawer">
+    <div class="nav-drawer-overlay" id="drawerOverlay"></div>
+    <div class="nav-drawer-panel">
+      <button class="drawer-close" id="drawerClose">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <a href="/" class="drawer-link">Home</a>
+      <a href="tours-packages.html" class="drawer-link">Holidays &amp; Tours</a>
+      <a href="#" class="drawer-link">About Us</a>
+      <a href="#" class="drawer-link">Contact</a>
+      <a href="#" class="drawer-link" style="color:#219a00;font-weight:800"
+        onclick="openSideQuote();document.getElementById('navDrawer').classList.remove('open');">✦ Get a Quote</a>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════
+       PAGE CONTENT (rendered by JS)
+  ══════════════════════════ -->
+  <div id="tdPageRoot">
+    <div class="td-loading">Loading tour details…</div>
+  </div>
+
+  <!-- ══════════════════════════
+       SCRIPTS
+  ══════════════════════════ -->
+  <script>
+    const PACKAGES_JSON_URL = "../content/data/packages.json";
+
+    /* ── nav scripts ── */
+    const currBtn=document.getElementById("currencyButton"),currDrop=document.getElementById("currencyDropdown"),currText=document.getElementById("currencyText");
+    currBtn.addEventListener("click",e=>{e.stopPropagation();currDrop.classList.toggle("open");});
+    document.querySelectorAll(".currency-item").forEach(i=>i.addEventListener("click",e=>{e.preventDefault();currText.textContent=i.textContent.trim();currDrop.classList.remove("open");}));
+    document.addEventListener("click",()=>currDrop.classList.remove("open"));
+
+    const drawerClose=document.getElementById("drawerClose"),drawerOverlay=document.getElementById("drawerOverlay");
+    if(drawerClose)drawerClose.addEventListener("click",()=>document.getElementById("navDrawer").classList.remove("open"));
+    if(drawerOverlay)drawerOverlay.addEventListener("click",()=>document.getElementById("navDrawer").classList.remove("open"));
+
+    function openSideQuote(){
+      document.getElementById("sideQuotePanel").classList.add("open");
+      document.getElementById("sideQuoteOverlay").classList.add("open");
+      document.body.style.overflow="hidden";
+    }
+    function closeSideQuote(){
+      document.getElementById("sideQuotePanel").classList.remove("open");
+      document.getElementById("sideQuoteOverlay").classList.remove("open");
+      document.body.style.overflow="";
+    }
+    document.getElementById("sideQuoteBtn").addEventListener("click",openSideQuote);
+    document.getElementById("sideQuoteClose").addEventListener("click",closeSideQuote);
+    document.getElementById("sideQuoteOverlay").addEventListener("click",closeSideQuote);
+    document.getElementById("sideQuoteForm").addEventListener("submit",e=>{
+      e.preventDefault();
+      const btn=e.target.querySelector(".side-quote-submit");
+      btn.textContent="✓ Request Sent!";btn.style.background="#177a00";
+      setTimeout(()=>{btn.textContent="Submit Request";btn.style.background="";e.target.reset();closeSideQuote();},2500);
+    });
+  </script>
+
+  <script>
+    // ══════════════════════════════════════════
+    // TOUR DETAIL PAGE — RENDERER
+    // ══════════════════════════════════════════
+
+    // Get pkg id from URL ?id=pkg-xxx, or default to first pkg
+    function getPkgId(){
+      const p=new URLSearchParams(window.location.search);
+      return p.get("id")||null;
+    }
+
+    function flattenPackages(data){
+      const all=[];
+      data.sections.forEach(sec=>sec.packages.forEach(pkg=>all.push(pkg)));
+      return all;
+    }
+
+    // ── SVG icons ──
+    const icoCheck=`<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#219a00" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+    const icoCross=`<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#ef4444" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+    const icoHotel=`<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path stroke-linecap="round" d="M9 21V9m6 12V9M3 9h18"/></svg>`;
+    const icoMeals=`<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" d="M12 2v20M4 7c0-2.8 3.5-5 8-5s8 2.2 8 5v1H4V7z"/></svg>`;
+    const icoClock=`<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 3"/></svg>`;
+    const icoCar=`<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" d="M3 17V9l2-5h14l2 5v8M3 9h18M7 17h.01M17 17h.01"/></svg>`;
+    const icoPin=`<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>`;
+
+    function themeIcon(t){
+      const m={Adventure:`<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>`,
+        Culture:`<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`,
+        History:`<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2v6H4L2 10v12h20V10l-2-2h-2V2H6zm0 2h12v4H6V4zm-2 6h16l1 1v1H3v-1l1-1zM3 13h18v7H3v-7z"/></svg>`,
+        Beach:`<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 19h-8.35l5.07-8.24C16.5 10.26 16.25 10 16 10c-3.31 0-6 2.69-6 6H3v2h17v-2zM8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3z"/></svg>`,
+        Nature:`<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21h2.02c.8-1.83 2.16-3.17 3.16-4C12.96 15.17 18.5 13.5 22 11 21 11 19.5 6 17 8z"/></svg>`,
+        Wellness:`<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+        Honeymoon:`<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+        Luxury:`<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg>`,
+        Shopping:`<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-1.99.9-1.99 2L3 20c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3z"/></svg>`,
+        Family:`<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>`
+      };
+      return m[t]||m.Adventure;
+    }
+
+    // ── Build page HTML ──
+    function buildPage(pkg, allPackages){
+      const gallery = pkg.galleryImages||[];
+      const itinerary = pkg.itinerary||[];
+      const reviews = pkg.reviews||[];
+      const relatedIds = pkg.relatedPackages||[];
+      const related = relatedIds.map(id=>allPackages.find(p=>p.id===id)).filter(Boolean).slice(0,4);
+
+      // Gallery slides
+      const slides = gallery.map((g,i)=>`
+        <div class="td-gallery-slide">
+          <img src="${g.url}" alt="${g.caption}" loading="${i===0?'eager':'lazy'}"/>
+        </div>`).join("");
+      const dots = gallery.map((_,i)=>`<button class="td-gallery-dot${i===0?' active':''}" data-idx="${i}"></button>`).join("");
+
+      // Summary inclusions
+      const incItems = (pkg.inclusions||[]).map(inc=>`
+        <div class="td-inclusion-item">${icoCheck}<span>${inc}</span></div>`).join("");
+
+      // Themes
+      const themeItems = (pkg.themes||[]).map(t=>`
+        <span class="td-theme-chip">${themeIcon(t)} ${t}</span>`).join("");
+
+      // Itinerary accordion
+      const itDays = itinerary.map((day,i)=>{
+        const highlights = (day.highlights||[]).map(h=>`
+          <div class="td-highlight-wrap">
+            <img src="${h.url}" alt="${h.caption}" loading="lazy"/>
+            <div class="td-highlight-caption">${h.caption}</div>
+          </div>`).join("");
+        const activities = (day.activities||[]).map(a=>`<li>${a}</li>`).join("");
+        const dayImg = (day.highlights&&day.highlights[0])?day.highlights[0].url:pkg.image;
+
+        return `
+        <div class="td-day-accordion${i===0?' open':''}">
+          <div class="td-day-header" data-day="${i}">
+            <div class="td-day-header-left">
+              <div class="td-day-dot"></div>
+              <div>
+                <div class="td-day-label">Day ${String(day.day).padStart(2,'0')}</div>
+                <div class="td-day-city">${day.city}</div>
+              </div>
+            </div>
+            <svg class="td-day-chevron" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="td-day-body">
+            <p class="td-day-desc">${day.description}</p>
+            <img class="td-day-img" src="${dayImg}" alt="Day ${day.day}" loading="lazy"/>
+            <div class="td-day-activities-box">
+              <div class="td-day-activities-title">Day ${String(day.day).padStart(2,'0')} Activities</div>
+              <ul class="td-day-activities-list">${activities}</ul>
+            </div>
+            ${highlights?`<div class="td-highlights-title">${day.city} Highlights</div><div class="td-highlights-grid">${highlights}</div>`:''}
+            <div class="td-day-logistics">
+              <div class="td-logistics-item">${icoHotel} ${day.hotel||'N/A'}</div>
+              <div class="td-logistics-item">${icoMeals} ${day.meals||'N/A'}</div>
+              <div class="td-logistics-item">${icoClock} ${day.travelTime||'N/A'}</div>
+              <div class="td-logistics-item">${icoCar} ${day.transport||'N/A'}</div>
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+
+      // Tabs — inclusions/exclusions/conditions
+      function tabList(arr, icon){ return arr.map(i=>`<li>${icon}<span>${i}</span></li>`).join(""); }
+      const incFull = tabList(pkg.inclusions_full||[], icoCheck);
+      const excFull = tabList(pkg.exclusions||[], icoCross);
+      const condFull= tabList(pkg.conditions||[], icoCheck);
+
+      // Reviews
+      const platformSection = reviews.length?`
+        <div class="td-platforms">
+          <div class="td-platform">
+            <div class="td-platform-icon ta">◎</div>
+            <div class="td-platform-label">Trip Advisor</div>
+            <div class="td-platform-count">1306</div>
+          </div>
+          <div class="td-platform">
+            <div class="td-platform-icon g">G</div>
+            <div class="td-platform-label">Google</div>
+            <div class="td-platform-count">1068</div>
+          </div>
+          <div class="td-platform">
+            <div class="td-platform-icon fb">f</div>
+            <div class="td-platform-label">Facebook</div>
+            <div class="td-platform-count">280</div>
+          </div>
+        </div>`:'';
+
+      const reviewCards = reviews.map((r,i)=>`
+        <div class="td-review-card" style="display:${i===0?'block':'none'}" data-review="${i}">
+          <div class="td-reviewer">
+            <div class="td-reviewer-avatar">${r.avatar}</div>
+            <div>
+              <div class="td-reviewer-name">${r.name}</div>
+              <div class="td-reviewer-loc">${r.location}</div>
+              <div class="td-reviewer-date">${r.date}</div>
+              <div class="td-reviewer-stars">${'★'.repeat(r.rating||5)}</div>
+            </div>
+          </div>
+          <p class="td-review-text">${r.text}</p>
+          ${r.text.length>200?`<span class="td-review-more" onclick="expandReview(${i})">See More</span>`:''}
+        </div>`).join("");
+
+      const reviewDots = reviews.length>1 ? reviews.map((_,i)=>`
+        <button class="td-review-dot${i===0?' active':''}" data-rdot="${i}"></button>`).join(""):'' ;
+
+      const noReviews = reviews.length===0?`<p style="color:#9ca3af;font-size:.9rem;">No reviews yet for this tour.</p>`:'';
+
+      // Related
+      const relatedCards = related.map(r=>`
+        <div class="td-related-card" onclick="navigateTo('${r.id}')">
+          <img src="${r.image}" alt="${r.imageAlt}" loading="lazy"/>
+          <div class="td-related-card-body">
+            <div class="td-related-card-meta">
+              <div class="td-related-loc">${icoPin} ${r.destination}</div>
+              <span class="td-related-type">${r.type}</span>
+            </div>
+            <div class="td-related-title">${r.title}</div>
+            <div class="td-related-price-label">Starting From</div>
+            <div class="td-related-price">${r.startingFrom}</div>
+          </div>
+        </div>`).join("");
+
+      // Map cities list
+      const citiesList = (pkg.cities||'').split(',').map(c=>`
+        <div class="td-map-city-chip"><span>●</span> ${c.trim()}</div>`).join("");
+
+      return `
+      <!-- BREADCRUMB -->
+      <div class="td-breadcrumb">
+        <a href="/"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg> Home</a>
+        <span class="sep">›</span>
+        <a href="tours-packages.html">Tours</a>
+        <span class="sep">›</span>
+        <span class="active">${pkg.destination}</span>
+      </div>
+
+      <!-- LAYOUT -->
+      <div class="td-layout">
+
+        <!-- ── MAIN COLUMN ── -->
+        <div class="td-main">
+
+          <!-- Title -->
+          <h1 class="td-title"><strong>${pkg.destination}</strong> <span>${pkg.title.replace(pkg.destination,'').trim()}</span></h1>
+
+          <!-- Gallery -->
+          <div class="td-gallery">
+            <button class="td-gallery-arrow td-gallery-prev" id="gallPrev">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <div class="td-gallery-track" id="gallTrack">${slides}</div>
+            <button class="td-gallery-arrow td-gallery-next" id="gallNext">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+          <div class="td-gallery-dots" id="gallDots">${dots}</div>
+
+          <!-- Summary card -->
+          <div class="td-summary-card">
+            <div class="td-suitable">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#219a00"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              Suitable for : <strong>${pkg.suitableFor||'Everyone'}</strong>
+            </div>
+            <h2>Tour Summary</h2>
+            <p class="td-summary-text">${pkg.summary}</p>
+
+            <div style="margin-top:1.25rem;">
+              <h3 style="font-size:1rem;font-weight:700;margin-bottom:.6rem;">Inclusion</h3>
+              <div class="td-inclusions-grid">${incItems}</div>
+            </div>
+
+            <div class="td-themes">
+              <h3>Tour Theme</h3>
+              <div class="td-theme-list">${themeItems}</div>
+            </div>
+
+            <div class="td-cities">
+              <h3>Number of Cities <span class="td-cities-badge">${pkg.numberOfCities||1}</span></h3>
+              <div class="td-cities-list">${pkg.cities}</div>
+            </div>
+
+            <div class="td-dest-row">
+              <div class="td-dest-item">
+                <label>Destination</label>
+                <div class="td-dest-country">
+                  <img src="https://flagcdn.com/w40/${destinationFlag(pkg.destination)}.png" alt="${pkg.destination}" onerror="this.style.display='none'"/>
+                  ${pkg.destination}
+                </div>
+              </div>
+              <div class="td-dest-item">
+                <label>Type of tour</label>
+                <span class="td-type-badge">${pkg.type}</span>
+              </div>
+              <div class="td-dest-item">
+                <label>Duration</label>
+                <div style="font-size:.9rem;font-weight:600;color:#111;">${pkg.duration}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Itinerary -->
+          <div class="td-itinerary" id="tdItinerary">
+            ${itDays||'<p style="color:#9ca3af;padding:1rem 0;">No itinerary available yet.</p>'}
+          </div>
+
+          <!-- Tour Map -->
+          <div class="td-map-section">
+            <h2>Your Tour Map</h2>
+            <div class="td-map-placeholder">
+              <iframe
+                src="https://maps.google.com/maps?q=${encodeURIComponent(pkg.cities||pkg.destination)}&output=embed"
+                allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+            <div class="td-map-city-list">${citiesList}</div>
+          </div>
+
+          <!-- Inclusions/Exclusions/Conditions tabs -->
+          <div class="td-tabs-section">
+            <div class="td-tabs">
+              <button class="td-tab active" data-tab="inclusions">Inclusions</button>
+              <button class="td-tab" data-tab="exclusions">Exclusions</button>
+              <button class="td-tab" data-tab="conditions">Conditions</button>
+            </div>
+            <div class="td-tab-panel active" id="tab-inclusions">
+              <div class="td-check-list"><ul>${incFull}</ul></div>
+            </div>
+            <div class="td-tab-panel" id="tab-exclusions">
+              <div class="td-check-list td-cross-list"><ul>${excFull}</ul></div>
+            </div>
+            <div class="td-tab-panel" id="tab-conditions">
+              <div class="td-check-list"><ul>${condFull}</ul></div>
+            </div>
+          </div>
+
+          <!-- People Say -->
+          <div class="td-reviews-section">
+            <div class="td-reviews-header">
+              <h2>People <strong>Say</strong></h2>
+              <p>Check out what our clients loved about their vacations. Collected via their online reviews and success stories</p>
+              <div class="td-review-tabs">
+                <button class="td-review-tab-btn">Success Stories</button>
+              </div>
+              ${platformSection}
+            </div>
+            ${reviewCards}
+            ${noReviews}
+            <div class="td-review-dots" id="tdReviewDots">${reviewDots}</div>
+          </div>
+
+          <!-- Personalized CTA -->
+          <div class="td-personalized">
+            <div class="td-personalized-text" style="flex:1;min-width:220px;">
+              <h2>Looking for a <strong>Personalized Trip</strong> or Tour?</h2>
+              <p>We specialise in tailor-made travel, connecting you with local experts in Sri Lanka, Maldives, Vietnam, Cambodia, Indonesia, Dubai, Singapore, and Malaysia.</p>
+              <button class="btn-black-solid" onclick="openSideQuote()">Inquire Now</button>
+            </div>
+            <div class="td-personalized-card">
+              <h3>Get Your own personalised Tour or Trip within 24 Hours of contact.</h3>
+              <p>We specialise in tailor-made travel, connecting you with local experts in places like Sri Lanka, Maldives, Vietnam, Cambodia, Myanmar, Indonesia, Dubai, Singapore, and Malaysia.</p>
+            </div>
+          </div>
+
+          <!-- Related Tours -->
+          <div class="td-related">
+            <h2>Related <strong>Tours</strong></h2>
+            <div class="td-related-grid">${relatedCards||'<p style="color:#9ca3af;">No related tours found.</p>'}</div>
+          </div>
+
+        </div><!-- /td-main -->
+
+        <!-- ── SIDEBAR ── -->
+        <aside class="td-sidebar">
+          <div class="td-sidebar-sticky">
+
+            <!-- Price card -->
+            <div class="td-price-card">
+              <div class="td-price-duration">
+                Duration: <strong>${pkg.duration}</strong>
+                <span class="td-price-show-inc" onclick="openSideQuote()">Show Inclusions</span>
+              </div>
+              <div class="td-price-amount">${pkg.startingFrom}</div>
+              <div class="td-price-per">Per Person</div>
+
+              <div class="td-expert">
+                <div class="td-expert-avatar">🧑‍💼</div>
+                <div>
+                  <div class="td-expert-name">Hello! I'm your Expert</div>
+                  <div class="td-expert-desc">Your dedicated Destination Expert. We are online <strong>24/7</strong> &amp; feel free to connect with us by clicking the Get a Quote button. <strong>Let's plan your dream getaway!</strong></div>
+                </div>
+              </div>
+
+              <button class="td-price-cta" onclick="openSideQuote()">Get a Quote</button>
+              <div class="td-price-note">*Our reply time is almost instant</div>
+            </div>
+
+            <!-- Mobile-hidden quick info -->
+            <div class="td-price-card" style="background:#f0fdf4;">
+              <div style="font-size:.8rem;color:#374151;font-weight:600;margin-bottom:.75rem;">Quick Info</div>
+              <div style="display:flex;flex-direction:column;gap:.5rem;">
+                <div style="display:flex;justify-content:space-between;font-size:.83rem;">
+                  <span style="color:#9ca3af;">Destination</span><strong>${pkg.destination}</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:.83rem;">
+                  <span style="color:#9ca3af;">Duration</span><strong>${pkg.duration}</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:.83rem;">
+                  <span style="color:#9ca3af;">Tour Type</span><strong>${pkg.type}</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:.83rem;">
+                  <span style="color:#9ca3af;">Suitable For</span><strong>${pkg.suitableFor}</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:.83rem;">
+                  <span style="color:#9ca3af;">Cities</span><strong>${pkg.numberOfCities}</strong>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+
+      </div><!-- /td-layout -->
+      `;
+    }
+
+    // flag helper
+    function destinationFlag(dest){
+      const m={
+        'Sri Lanka':'lk','Maldives':'mv','Vietnam':'vn','Indonesia':'id',
+        'Dubai':'ae','Cambodia':'kh','Singapore':'sg','Malaysia':'my','Thailand':'th',
+        'Singapore & Malaysia':'sg'
+      };
+      return m[dest]||'lk';
+    }
+
+    // Navigate to another tour
+    function navigateTo(id){
+      window.location.href=`tour-detail.html?id=${id}`;
+    }
+
+    // Init interactions after render
+    function initInteractions(pkg){
+      // Pre-fill quote destination
+      const sqDest=document.getElementById("sqDestInput");
+      if(sqDest)sqDest.value=pkg.destination;
+
+      // Gallery
+      const track=document.getElementById("gallTrack");
+      const dotEls=document.querySelectorAll(".td-gallery-dot");
+      let curSlide=0;
+      const total=(pkg.galleryImages||[]).length;
+
+      function goTo(n){
+        curSlide=Math.max(0,Math.min(n,total-1));
+        track.style.transform=`translateX(-${curSlide*100}%)`;
+        dotEls.forEach((d,i)=>d.classList.toggle("active",i===curSlide));
+      }
+      document.getElementById("gallPrev").addEventListener("click",()=>goTo(curSlide-1));
+      document.getElementById("gallNext").addEventListener("click",()=>goTo(curSlide+1));
+      dotEls.forEach(d=>d.addEventListener("click",()=>goTo(+d.dataset.idx)));
+
+      // Accordion
+      document.querySelectorAll(".td-day-header").forEach(h=>{
+        h.addEventListener("click",()=>{
+          const acc=h.closest(".td-day-accordion");
+          const wasOpen=acc.classList.contains("open");
+          document.querySelectorAll(".td-day-accordion").forEach(a=>a.classList.remove("open"));
+          if(!wasOpen)acc.classList.add("open");
+        });
+      });
+
+      // Tabs
+      document.querySelectorAll(".td-tab").forEach(tab=>{
+        tab.addEventListener("click",()=>{
+          document.querySelectorAll(".td-tab").forEach(t=>t.classList.remove("active"));
+          document.querySelectorAll(".td-tab-panel").forEach(p=>p.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById("tab-"+tab.dataset.tab).classList.add("active");
+        });
+      });
+
+      // Review carousel
+      const rdots=document.querySelectorAll(".td-review-dot");
+      const rcards=document.querySelectorAll(".td-review-card");
+      rdots.forEach(d=>{
+        d.addEventListener("click",()=>{
+          const idx=+d.dataset.rdot;
+          rcards.forEach((c,i)=>c.style.display=i===idx?'block':'none');
+          rdots.forEach((dd,i)=>dd.classList.toggle("active",i===idx));
+        });
+      });
+    }
+
+    window.expandReview=function(i){
+      const card=document.querySelector(`.td-review-card[data-review="${i}"] .td-review-text`);
+      if(card)card.style["-webkit-line-clamp"]="none";
+      const btn=document.querySelector(`.td-review-card[data-review="${i}"] .td-review-more`);
+      if(btn)btn.style.display="none";
+    };
+
+    // ── Bootstrap ──
+    async function boot(){
+      const root=document.getElementById("tdPageRoot");
+      try{
+        const res=await fetch(PACKAGES_JSON_URL);
+        if(!res.ok)throw new Error(`HTTP ${res.status}`);
+        const data=await res.json();
+        const all=flattenPackages(data);
+
+        const id=getPkgId();
+        const pkg=id?all.find(p=>p.id===id):all[0];
+
+        if(!pkg){
+          root.innerHTML=`<div class="td-error">⚠️ Package not found.<br><a href="tours-packages.html" style="color:#3b82f6;">← Back to tours</a></div>`;
+          return;
+        }
+
+        document.title=`${pkg.title} — AEON Travels & Tours`;
+        root.innerHTML=buildPage(pkg,all);
+        initInteractions(pkg);
+
+      }catch(err){
+        console.error(err);
+        root.innerHTML=`<div class="td-error">⚠️ Could not load package data.<br><small>${err.message}</small></div>`;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded",boot);
+  </script>
+
+</body>
+</html>

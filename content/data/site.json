@@ -1,0 +1,41 @@
+{
+  "companyName": "Aeon Travel & Tours",
+  "tagline": "Your Dream Holiday Starts Here",
+  "brand": {
+    "voice": "Professional, knowledgeable, welcoming\u2014like a trusted friend who happens to be a world traveler.",
+    "paletteNotes": "Mix of earth tones to signify reliability and nature."
+  },
+  "usp": "Tailored Perfection, Every Time \u2014 hyper-personalized itineraries with seamless logistics.",
+  "targetMarket": [
+    "Western Europe",
+    "India",
+    "Australia",
+    "Middle East"
+  ],
+  "audiences": [
+    "Mid-to-high-income families",
+    "Honeymooners",
+    "Solo adventure seekers"
+  ],
+  "destinations": [
+    "India",
+    "UK",
+    "Germany",
+    "Russia"
+  ],
+  "responseTimeGoalHours": "12\u201324",
+  "socialProof": {
+    "tripAdvisor": false,
+    "googleBusiness": false,
+    "reviewsGallery": false
+  },
+  "privacyPolicy": "We value your privacy. Aeon Travel & Tours ensures that personal data is used strictly for booking logistics and internal communication. We do not sell data to third parties and use encrypted payment gateways for all transactions.",
+  "greenPromise": "Green Promise: We prioritize eco-friendly options and support local conservation initiatives with every booking.",
+  "contact": {
+    "email": "info@aeontravels.com",
+    "phone": "+94 71 000 0000",
+    "whatsapp": "+94 71 000 0000",
+    "address": "Colombo, Sri Lanka"
+  },
+  "currency": "LKR"
+}

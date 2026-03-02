@@ -1,0 +1,35 @@
+[
+  {
+    "id": "story-001",
+    "country": "United Kingdom",
+    "title": "A cozy London + Oxford getaway",
+    "name": "Sarah S.",
+    "date": "2026-01-12",
+    "rating": 5,
+    "coverImage": "/assets/images/stories/uk1.jpg",
+    "galleryCount": 6,
+    "excerpt": "Aeon planned everything around our schedule\u2014smooth transfers and great hotel choices."
+  },
+  {
+    "id": "story-002",
+    "country": "India",
+    "title": "Golden Triangle with family",
+    "name": "Nimal P.",
+    "date": "2025-12-02",
+    "rating": 5,
+    "coverImage": "/assets/images/stories/india1.jpg",
+    "galleryCount": 10,
+    "excerpt": "No stress at all. The driver was punctual and the itinerary was perfect for kids."
+  },
+  {
+    "id": "story-003",
+    "country": "Germany",
+    "title": "Rhine views and wine towns",
+    "name": "Aidan R.",
+    "date": "2025-11-18",
+    "rating": 5,
+    "coverImage": "/assets/images/stories/germany1.jpg",
+    "galleryCount": 8,
+    "excerpt": "Loved the balance\u2014relaxing days with optional add-ons. Super well planned."
+  }
+]

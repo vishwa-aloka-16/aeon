@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tours & Destinations — AEON Travels & Tours</title>
+    <!-- Your existing compiled CSS -->
+    <link rel="stylesheet" href="./assets/css/output.css">
+    <style>
+      /* ── PACKAGES PAGE EXTRA STYLES ── */
+      body{
+        background-color: #e8eff8;
+      }
+      /* Breadcrumb */
+      .packages-breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 1.25rem 2rem 0.5rem;
+        font-size: 0.82rem;
+        color: #6b7280;
+      }
+      .packages-breadcrumb a {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        color: #6b7280;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .packages-breadcrumb a:hover { color: #219a00; }
+      .packages-breadcrumb span { color: #111; font-weight: 600; }
+      .packages-breadcrumb .bc-sep { color: #9ca3af; }
+
+      /* Page header */
+      .packages-page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 0.5rem 2rem 1.5rem;
+      }
+      .packages-page-title {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 900;
+        line-height: 1.1;
+      }
+      .packages-page-title span { font-weight: 300; }
+
+      /* Mobile filter toggle */
+      .pkg-filter-toggle {
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+        background: #fff;
+        border: 1px solid #d1d5db;
+        border-radius: 0.75rem;
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: "Raleway", sans-serif;
+        transition: background 0.2s;
+      }
+      .pkg-filter-toggle:hover { background: #f3f4f6; }
+      @media (max-width: 860px) { .pkg-filter-toggle { display: flex; } }
+
+      /* Main layout */
+      .packages-layout {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 2rem;
+        padding: 0 2rem 5rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      @media (max-width: 860px) { .packages-layout { grid-template-columns: 1fr; } }
+
+      /* ── SIDEBAR ── */
+      .pkg-sidebar {
+        background: #fff;
+        border-radius: 1.5rem;
+        padding: 2rem 1.5rem;
+        height: fit-content;
+        position: sticky;
+        top: 80px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      }
+      @media (max-width: 860px) {
+        .pkg-sidebar {
+          position: fixed;
+          top: 0; left: 0; right: 0; bottom: 0;
+          z-index: 450;
+          border-radius: 0;
+          overflow-y: auto;
+          transform: translateX(-100%);
+          transition: transform 0.3s ease;
+        }
+        .pkg-sidebar.open { transform: translateX(0); }
+      }
+      .pkg-sidebar-header {
+        display: none;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+      @media (max-width: 860px) { .pkg-sidebar-header { display: flex; } }
+      .pkg-sidebar-header h3 { font-weight: 700; font-size: 1.1rem; }
+      .pkg-sidebar-close-btn {
+        background: #f3f4f6;
+        border: none;
+        border-radius: 50%;
+        width: 36px; height: 36px;
+        display: flex; align-items: center; justify-content: center;
+        cursor: pointer;
+      }
+      .pkg-sidebar-overlay {
+        display: none;
+        position: fixed; inset: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 440;
+      }
+      .pkg-sidebar-overlay.open { display: block; }
+
+      /* Filter groups */
+      .filter-group { margin-bottom: 1.75rem; }
+      .filter-group h4 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-bottom: 0.9rem;
+        color: #111;
+      }
+      .filter-divider {
+        border: none;
+        border-top: 1px solid #f3f4f6;
+        margin: 1.5rem 0;
+      }
+
+      /* Dual range slider */
+      .range-wrap { position: relative; padding-bottom: 1.5rem; }
+      .range-track {
+        position: relative;
+        height: 4px;
+        background: #e5e7eb;
+        border-radius: 9999px;
+        margin: 1rem 0 0.5rem;
+      }
+      .range-fill {
+        position: absolute;
+        height: 100%;
+        background: #111;
+        border-radius: 9999px;
+        left: 0; right: 0;
+      }
+      .range-track input[type=range] {
+        -webkit-appearance: none;
+        appearance: none;
+        position: absolute;
+        top: -8px; left: 0;
+        width: 100%;
+        background: transparent;
+        pointer-events: none;
+      }
+      .range-track input[type=range]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 20px; height: 20px;
+        background: #111;
+        border-radius: 50%;
+        pointer-events: all;
+        cursor: pointer;
+        border: 3px solid #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+      }
+      .range-labels {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.72rem;
+        color: #9ca3af;
+        margin-top: 0.5rem;
+      }
+
+      /* Checkboxes */
+      .checkbox-list { display: flex; flex-direction: column; gap: 0.55rem; }
+      .checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.875rem;
+        cursor: pointer;
+        color: #374151;
+        user-select: none;
+      }
+      .checkbox-item input[type=checkbox] {
+        width: 17px; height: 17px;
+        border: 2px solid #d1d5db;
+        border-radius: 4px;
+        accent-color: #111;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      /* ── CONTENT AREA ── */
+      /* Active chips */
+      .pkg-active-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        min-height: 1.75rem;
+      }
+      .pkg-chip {
+        display: flex; align-items: center; gap: 0.4rem;
+        background: #111; color: #fff;
+        font-size: 0.72rem; font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 9999px;
+        cursor: pointer;
+        border: none;
+        font-family: "Raleway", sans-serif;
+        transition: background 0.2s;
+      }
+      .pkg-chip:hover { background: #333; }
+
+      /* Results bar */
+      .pkg-results-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .pkg-results-count { font-size: 0.83rem; color: #6b7280; }
+      .pkg-results-count strong { color: #111; }
+      .pkg-sort-select {
+        border: 1px solid #d1d5db;
+        border-radius: 9999px;
+        padding: 0.4rem 1rem;
+        font-size: 0.83rem;
+        background: #fff;
+        font-family: "Raleway", sans-serif;
+        cursor: pointer;
+        color: #374151;
+        outline: none;
+      }
+
+      /* Section heading */
+      .pkg-section-heading {
+        font-size: clamp(1.3rem, 3vw, 1.75rem);
+        font-weight: 900;
+        margin-bottom: 1.25rem;
+        margin-top: 2.5rem;
+      }
+      .pkg-section-heading:first-of-type { margin-top: 0; }
+      .pkg-section-heading span { font-weight: 300; }
+
+      /* Cards grid */
+      .pkg-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+      @media (max-width: 1100px) { .pkg-cards-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 580px)  { .pkg-cards-grid { grid-template-columns: 1fr; } }
+
+      /* Tour card */
+      .pkg-card {
+        background: #fff;
+        border-radius: 1.25rem;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        animation: pkgFadeUp 0.45s ease both;
+      }
+      .pkg-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 40px rgba(0,0,0,0.13);
+      }
+      .pkg-card-img-wrap { overflow: hidden; }
+      .pkg-card-img {
+        width: 100%;
+        height: 215px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+      }
+      .pkg-card:hover .pkg-card-img { transform: scale(1.06); }
+      .pkg-card-body { padding: 1.1rem 1.2rem 1.25rem; }
+      .pkg-card-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.55rem;
+      }
+      .pkg-card-loc {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        color: #005ea6;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .pkg-card-tag {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #6b7280;
+        background: #f3f4f6;
+        padding: 3px 10px;
+        border-radius: 9999px;
+      }
+      .pkg-card-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+        line-height: 1.35;
+        color: #111;
+      }
+      .pkg-card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .pkg-card-price-label { font-size: 0.72rem; color: #9ca3af; }
+      .pkg-card-price { font-size: 0.95rem; font-weight: 800; color: #111; margin-top: 2px; }
+      .pkg-card-btn {
+        background: #111;
+        color: #fff;
+        border: none;
+        padding: 0.45rem 1rem;
+        border-radius: 9999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: "Raleway", sans-serif;
+        transition: background 0.2s, transform 0.15s;
+        white-space: nowrap;
+      }
+      .pkg-card-btn:hover { background: #333; transform: translateY(-1px); }
+
+      /* Skeleton */
+      .pkg-skeleton {
+        background: #fff;
+        border-radius: 1.25rem;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      }
+      .pkg-skeleton-img {
+        width: 100%; height: 215px;
+        background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.4s infinite;
+      }
+      .pkg-skeleton-body { padding: 1.1rem 1.2rem 1.25rem; }
+      .pkg-skeleton-line {
+        height: 12px; border-radius: 6px; margin-bottom: 10px;
+        background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.4s infinite;
+      }
+      .pkg-skeleton-line.short { width: 55%; }
+      .pkg-skeleton-line.long  { width: 85%; }
+
+      /* Empty / error */
+      .pkg-empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 4rem 1rem;
+        color: #9ca3af;
+        font-size: 0.9rem;
+      }
+
+      @keyframes pkgFadeUp {
+        from { opacity: 0; transform: translateY(18px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes shimmer {
+        from { background-position: 200% 0; }
+        to   { background-position: -200% 0; }
+      }
+
+      /* Card stagger */
+      .pkg-card:nth-child(1) { animation-delay: 0.04s; }
+      .pkg-card:nth-child(2) { animation-delay: 0.09s; }
+      .pkg-card:nth-child(3) { animation-delay: 0.14s; }
+      .pkg-card:nth-child(4) { animation-delay: 0.19s; }
+      .pkg-card:nth-child(5) { animation-delay: 0.24s; }
+      .pkg-card:nth-child(6) { animation-delay: 0.29s; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ── SIDE QUOTE OVERLAY ── -->
+    <div class="side-quote-overlay" id="sideQuoteOverlay"></div>
+
+    <!-- ── SIDE QUOTE PANEL ── -->
+    <div class="side-quote-panel" id="sideQuotePanel">
+      <div class="side-quote-header">
+        <h3>Get A <span>Quote</span></h3>
+        <button class="side-quote-close" id="sideQuoteClose">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form class="side-quote-form" id="sideQuoteForm">
+        <div>
+          <label>Your Name</label>
+          <input type="text" name="name" placeholder="John Smith" />
+        </div>
+        <div>
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="john@example.com" />
+        </div>
+        <div>
+          <label>Mobile Number</label>
+          <input type="tel" name="mobile" placeholder="+1 234 567 890" />
+        </div>
+        <div>
+          <label>Destination</label>
+          <input type="text" name="destination" placeholder="e.g. Ella, Sri Lanka" />
+        </div>
+        <p class="side-quote-note">We will contact you within 24 hrs.</p>
+        <button type="submit" class="side-quote-submit">Submit Request</button>
+      </form>
+    </div>
+
+    <!-- ── FLOATING SIDE QUOTE BUTTON ── -->
+    <button class="side-quote-btn" id="sideQuoteBtn">Get a Quote</button>
+
+    <!-- NAV -->
+    <nav>
+      <div class="nav-logo">
+        <img src="/public/assets/images/logo-flower-aeon.png" alt="Logo" style="height: 2rem; width: 2rem" />
+        <h1 class="nav-brand">AEON Travels &amp; Tours</h1>
+      </div>
+      <div class="nav-actions">
+        <a href="#" class="nav-icon-btn" title="Share">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M15.729 3.884c1.434-1.44 3.532-1.47 4.693-.304c1.164 1.168 1.133 3.28-.303 4.72l-2.423 2.433a.75.75 0 0 0 1.062 1.059l2.424-2.433c1.911-1.919 2.151-4.982.303-6.838c-1.85-1.857-4.907-1.615-6.82.304L9.819 7.692c-1.911 1.919-2.151 4.982-.303 6.837a.75.75 0 1 0 1.063-1.058c-1.164-1.168-1.132-3.28.303-4.72z"/>
+            <path fill="currentColor" d="M14.485 9.47a.75.75 0 0 0-1.063 1.06c1.164 1.168 1.133 3.279-.303 4.72l-4.847 4.866c-1.435 1.44-3.533 1.47-4.694.304c-1.164-1.168-1.132-3.28.303-4.72l2.424-2.433a.75.75 0 0 0-1.063-1.059l-2.424 2.433c-1.911 1.92-2.151 4.982-.303 6.838c1.85 1.858 4.907 1.615 6.82-.304l4.847-4.867c1.911-1.918 2.151-4.982.303-6.837"/>
+          </svg>
+        </a>
+        <a href="#" class="nav-icon-btn" title="Email">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M2 12c0-3.771 0-5.657 1.172-6.828S6.229 4 10 4h4c3.771 0 5.657 0 6.828 1.172S22 8.229 22 12s0 5.657-1.172 6.828S17.771 20 14 20h-4c-3.771 0-5.657 0-6.828-1.172S2 15.771 2 12Z"/>
+              <path stroke-linecap="round" d="m6 8l2.159 1.8c1.837 1.53 2.755 2.295 3.841 2.295s2.005-.765 3.841-2.296L18 8"/>
+            </g>
+          </svg>
+        </a>
+        <a href="#" class="nav-icon-btn" title="Call">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M14 2s2.2.2 5 3s3 5 3 5m-7.793-4.464s.99.282 2.475 1.767s1.768 2.475 1.768 2.475m-8.412-4.462l.649 1.163c.585 1.05.35 2.426-.572 3.349c0 0-1.12 1.119.91 3.148c2.028 2.028 3.147.91 3.147.91c.923-.923 2.3-1.158 3.349-.573l1.163.65c1.585.884 1.772 3.106.379 4.5c-.837.836-1.863 1.488-2.996 1.53c-1.908.073-5.149-.41-8.4-3.66c-3.25-3.251-3.733-6.492-3.66-8.4c.043-1.133.694-2.159 1.53-2.996c1.394-1.393 3.616-1.206 4.5.38Z"/>
+          </svg>
+        </a>
+        <div class="currency-wrap">
+          <button id="currencyButton">
+            <span id="currencyText">USD</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+            </svg>
+          </button>
+          <div id="currencyDropdown">
+            <ul style="padding: 0.25rem 0; list-style: none">
+              <li><a href="#" class="currency-item">USD</a></li>
+              <li><a href="#" class="currency-item">EUR</a></li>
+              <li><a href="#" class="currency-item">LKR</a></li>
+              <li><a href="#" class="currency-item">GBP</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MOBILE DRAWER -->
+    <div class="nav-drawer" id="navDrawer">
+      <div class="nav-drawer-overlay" id="drawerOverlay"></div>
+      <div class="nav-drawer-panel">
+        <button class="drawer-close" id="drawerClose">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <a href="#" class="drawer-link">Home</a>
+        <a href="#" class="drawer-link">Destinations</a>
+        <a href="#" class="drawer-link">Packages</a>
+        <a href="#" class="drawer-link">About Us</a>
+        <a href="#" class="drawer-link">Contact</a>
+        <a href="#" class="drawer-link" style="color: #219a00; font-weight: 800"
+          onclick="openSideQuote(); document.getElementById('navDrawer').classList.remove('open');">
+          ✦ Get a Quote
+        </a>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         PACKAGES PAGE BODY
+    ══════════════════════════════════════════ -->
+
+    <!-- Breadcrumb -->
+    <div class="packages-breadcrumb">
+      <a href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        Home
+      </a>
+      <span class="bc-sep">›</span>
+      <span>Holidays &amp; Tours</span>
+    </div>
+
+    <!-- Page title + mobile filter toggle -->
+    <div class="packages-page-header">
+      <h1 class="packages-page-title lg:ml-5rem"><strong>Aeon </strong> <span> Tours &amp; Destinations</span></h1>
+      <button class="pkg-filter-toggle" id="pkgFilterToggle">
+        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/>
+        </svg>
+        Filters
+      </button>
+    </div>
+
+    <!-- Sidebar overlay (mobile) -->
+    <div class="pkg-sidebar-overlay" id="pkgSidebarOverlay"></div>
+
+    <!-- Main layout -->
+    <div class="packages-layout">
+
+      <!-- ── SIDEBAR ── -->
+      <aside class="pkg-sidebar" id="pkgSidebar">
+        <div class="pkg-sidebar-header">
+          <h3>Filters</h3>
+          <button class="pkg-sidebar-close-btn" id="pkgSidebarClose">
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Number of Days -->
+        <div class="filter-group">
+          <h4>Number of Days</h4>
+          <div class="range-wrap">
+            <div class="range-track">
+              <div class="range-fill" id="pkgRangeFill"></div>
+              <input type="range" id="pkgMinRange" min="3" max="15" value="3" step="1">
+              <input type="range" id="pkgMaxRange" min="3" max="15" value="15" step="1">
+            </div>
+            <div class="range-labels">
+              <span>3</span><span>6</span><span>9</span><span>12</span><span>15</span>
+            </div>
+          </div>
+        </div>
+
+        <hr class="filter-divider">
+
+        <!-- Destination — populated from JSON -->
+        <div class="filter-group">
+          <h4>Destination</h4>
+          <div class="checkbox-list" id="destinationFilters"></div>
+        </div>
+
+        <hr class="filter-divider">
+
+        <!-- Trip Type — populated from JSON -->
+        <div class="filter-group">
+          <h4>Trip Type</h4>
+          <div class="checkbox-list" id="typeFilters"></div>
+        </div>
+
+        <hr class="filter-divider">
+
+        <!-- Tour Theme — static (not in JSON, can be added later) -->
+        <div class="filter-group">
+          <h4>Tour Theme</h4>
+          <div class="checkbox-list">
+            <label class="checkbox-item"><input type="checkbox" name="theme" value="Honeymoon"> Honeymoon</label>
+            <label class="checkbox-item"><input type="checkbox" name="theme" value="Wildlife"> Wildlife</label>
+            <label class="checkbox-item"><input type="checkbox" name="theme" value="Golf"> Golf</label>
+            <label class="checkbox-item"><input type="checkbox" name="theme" value="Beach"> Beach</label>
+            <label class="checkbox-item"><input type="checkbox" name="theme" value="Cultural"> Cultural</label>
+            <label class="checkbox-item"><input type="checkbox" name="theme" value="Adventure"> Adventure</label>
+            <label class="checkbox-item"><input type="checkbox" name="theme" value="Family"> Family</label>
+          </div>
+        </div>
+
+        <hr class="filter-divider">
+
+        <!-- Budget -->
+        <div class="filter-group">
+          <h4>Budget Range</h4>
+          <div class="checkbox-list">
+            <label class="checkbox-item"><input type="checkbox" name="budget" value="under300"> Under LKR 300,000</label>
+            <label class="checkbox-item"><input type="checkbox" name="budget" value="300to600"> LKR 300,000 – 600,000</label>
+            <label class="checkbox-item"><input type="checkbox" name="budget" value="600to900"> LKR 600,000 – 900,000</label>
+            <label class="checkbox-item"><input type="checkbox" name="budget" value="above900"> Above LKR 900,000</label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ── CONTENT ── -->
+      <div class="pkg-content">
+
+        <!-- Active filter chips -->
+        <div class="pkg-active-filters" id="pkgActiveFilters"></div>
+
+        <!-- Results bar -->
+        <div class="pkg-results-bar">
+          <span class="pkg-results-count">Showing <strong id="pkgResultCount">—</strong> tours</span>
+          <select class="pkg-sort-select" id="pkgSort">
+            <option value="default">Sort: Recommended</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+
+        <!-- Sections rendered here by JS -->
+        <div id="pkgSectionsRoot"></div>
+
+      </div>
+    </div>
+    <!-- /packages layout -->
+
+
+    <!-- ══════════════════════════════════════════
+         SCRIPTS — your original JS block first
+    ══════════════════════════════════════════ -->
+    <script>
+      // ── CURRENCY DROPDOWN ──
+      const currBtn = document.getElementById("currencyButton");
+      const currDrop = document.getElementById("currencyDropdown");
+      const currText = document.getElementById("currencyText");
+      currBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        currDrop.classList.toggle("open");
+      });
+      document.querySelectorAll(".currency-item").forEach((item) => {
+        item.addEventListener("click", (e) => {
+          e.preventDefault();
+          currText.textContent = item.textContent.trim();
+          currDrop.classList.remove("open");
+        });
+      });
+      document.addEventListener("click", () => currDrop.classList.remove("open"));
+
+      // ── HAMBURGER DRAWER ──
+      // menuToggle doesn't exist on this page (no hero), guard against it
+      const _menuToggle = document.getElementById("menuToggle");
+      if (_menuToggle) {
+        _menuToggle.addEventListener("click", () =>
+          document.getElementById("navDrawer").classList.add("open")
+        );
+      }
+      document.getElementById("drawerClose").addEventListener("click", () =>
+        document.getElementById("navDrawer").classList.remove("open")
+      );
+      document.getElementById("drawerOverlay").addEventListener("click", () =>
+        document.getElementById("navDrawer").classList.remove("open")
+      );
+
+      // ── QUOTE FORM (desktop) ── (not present on this page, guard)
+      const _qf = document.getElementById("quoteForm");
+      if (_qf) {
+        _qf.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const btn = document.querySelector('[form="quoteForm"]');
+          const orig = btn.textContent;
+          btn.textContent = "✓ Sent!";
+          btn.style.background = "#177a00";
+          setTimeout(() => { btn.textContent = orig; btn.style.background = ""; e.target.reset(); }, 3000);
+        });
+      }
+
+      // ── QUOTE FORM (mobile) ── (not present on this page, guard)
+      const _qfm = document.getElementById("quoteFormMobile");
+      if (_qfm) {
+        _qfm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const btn = document.querySelector('[form="quoteFormMobile"]');
+          const orig = btn.textContent;
+          btn.textContent = "✓ Sent!";
+          btn.style.background = "#177a00";
+          setTimeout(() => { btn.textContent = orig; btn.style.background = ""; e.target.reset(); }, 3000);
+        });
+      }
+
+      // ── SIDE QUOTE PANEL ──
+      function openSideQuote() {
+        document.getElementById("sideQuotePanel").classList.add("open");
+        document.getElementById("sideQuoteOverlay").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeSideQuote() {
+        document.getElementById("sideQuotePanel").classList.remove("open");
+        document.getElementById("sideQuoteOverlay").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      document.getElementById("sideQuoteBtn").addEventListener("click", openSideQuote);
+      document.getElementById("sideQuoteClose").addEventListener("click", closeSideQuote);
+      document.getElementById("sideQuoteOverlay").addEventListener("click", closeSideQuote);
+
+      document.getElementById("sideQuoteForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const btn = e.target.querySelector(".side-quote-submit");
+        btn.textContent = "✓ Request Sent!";
+        btn.style.background = "#177a00";
+        setTimeout(() => {
+          btn.textContent = "Submit Request";
+          btn.style.background = "";
+          e.target.reset();
+          closeSideQuote();
+        }, 2500);
+      });
+
+      // ── DESTINATION SLIDER DOTS (mobile) ── (not present on this page, guard)
+      const _destGrid = document.getElementById("destGrid");
+      if (_destGrid) {
+        const dots = document.querySelectorAll(".dest-slider-dot");
+        function updateDots() {
+          if (window.innerWidth > 520) return;
+          const cards = _destGrid.querySelectorAll(".dest-card");
+          const scrollLeft = _destGrid.scrollLeft;
+          const cardWidth = cards[0]?.offsetWidth + 16 || 1;
+          const active = Math.round(scrollLeft / cardWidth);
+          dots.forEach((d, i) => d.classList.toggle("active", i === active));
+        }
+        _destGrid.addEventListener("scroll", updateDots, { passive: true });
+        dots.forEach((dot) => {
+          dot.addEventListener("click", () => {
+            if (window.innerWidth > 520) return;
+            const idx = parseInt(dot.dataset.dot);
+            const cards = _destGrid.querySelectorAll(".dest-card");
+            const cardWidth = cards[0]?.offsetWidth + 16 || 0;
+            _destGrid.scrollTo({ left: idx * cardWidth, behavior: "smooth" });
+          });
+        });
+      }
+    </script>
+
+    <!-- ══════════════════════════════════════════
+         PACKAGES JSON LOADER & RENDERER
+    ══════════════════════════════════════════ -->
+    <script>
+      // ── Config: path to your JSON file ──
+      // Place packages.json in the same directory as this HTML file.
+      // With Netlify CMS you can point the collection to this file.
+      const PACKAGES_JSON_URL = "../content/data/packages.json";
+
+      // ── State ──
+      let allPackages = [];   // flat list, each item has _sectionId attached
+      let allSections = [];   // raw sections array from JSON
+      let activeDestinations = new Set();
+      let activeTypes        = new Set();
+
+      // ── Pin icon SVG ──
+      const pinSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>`;
+
+      // ── Build one card ──
+      function buildCard(pkg) {
+        return `
+          <div class="pkg-card" data-id="${pkg.id}" style="cursor:pointer;" onclick="handleViewTour('${pkg.id}')">
+            <div class="pkg-card-img-wrap">
+              <img class="pkg-card-img" src="${pkg.image}" alt="${pkg.imageAlt}" loading="lazy">
+            </div>
+            <div class="pkg-card-body">
+              <div class="pkg-card-meta">
+                <div class="pkg-card-loc">${pinSVG} ${pkg.destination}</div>
+                <span class="pkg-card-tag">${pkg.type}</span>
+              </div>
+              <h3 class="pkg-card-title">${pkg.title}</h3>
+              <div class="pkg-card-footer">
+                <div>
+                  <div class="pkg-card-price-label">Starting From</div>
+                  <div class="pkg-card-price">${pkg.startingFrom}</div>
+                </div>
+                <button class="pkg-card-btn" onclick="event.stopPropagation(); handleViewTour('${pkg.id}')">View Tour</button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      // ── Build skeleton placeholders while loading ──
+      function buildSkeletons(n = 3) {
+        return Array.from({ length: n }, () => `
+          <div class="pkg-skeleton">
+            <div class="pkg-skeleton-img"></div>
+            <div class="pkg-skeleton-body">
+              <div class="pkg-skeleton-line short"></div>
+              <div class="pkg-skeleton-line long"></div>
+              <div class="pkg-skeleton-line short"></div>
+            </div>
+          </div>`).join("");
+      }
+
+      // ── Render sections + filtered packages ──
+      function renderSections(filtered) {
+        const root = document.getElementById("pkgSectionsRoot");
+
+        // Group filtered packages by section, preserving section order
+        const grouped = {};
+        allSections.forEach(sec => { grouped[sec.id] = []; });
+        filtered.forEach(pkg => {
+          if (grouped[pkg._sectionId] !== undefined) {
+            grouped[pkg._sectionId].push(pkg);
+          }
+        });
+
+        let html = "";
+        let isFirst = true;
+        allSections.forEach(sec => {
+          const pkgs = grouped[sec.id];
+          if (!pkgs || pkgs.length === 0) return;
+
+          html += `<h2 class="pkg-section-heading${isFirst ? ' pkg-section-heading--first' : ''}">
+            <strong>${sec.labelBold}</strong> <span>${sec.labelLight}</span>
+          </h2>`;
+          html += `<div class="pkg-cards-grid">`;
+          pkgs.forEach(pkg => { html += buildCard(pkg); });
+          html += `</div>`;
+          isFirst = false;
+        });
+
+        if (!html) {
+          html = `<div class="pkg-empty">No packages match your current filters.</div>`;
+        }
+
+        root.innerHTML = html;
+        document.getElementById("pkgResultCount").textContent = filtered.length;
+      }
+
+      // ── Populate Destination + Trip Type checkboxes from JSON ──
+      function populateSidebarFilters() {
+        const destinations = [...new Set(allPackages.map(p => p.destination))].sort();
+        const types        = [...new Set(allPackages.map(p => p.type))].sort();
+
+        document.getElementById("destinationFilters").innerHTML =
+          destinations.map(d => `
+            <label class="checkbox-item">
+              <input type="checkbox" name="destination" value="${d}"> ${d}
+            </label>`).join("");
+
+        document.getElementById("typeFilters").innerHTML =
+          types.map(t => `
+            <label class="checkbox-item">
+              <input type="checkbox" name="type" value="${t}"> ${t}
+            </label>`).join("");
+
+        // Listeners
+        document.querySelectorAll("#destinationFilters input").forEach(cb => {
+          cb.addEventListener("change", () => {
+            cb.checked ? activeDestinations.add(cb.value) : activeDestinations.delete(cb.value);
+            applyFilters();
+          });
+        });
+        document.querySelectorAll("#typeFilters input").forEach(cb => {
+          cb.addEventListener("change", () => {
+            cb.checked ? activeTypes.add(cb.value) : activeTypes.delete(cb.value);
+            applyFilters();
+          });
+        });
+      }
+
+      // ── Apply filters + sort then re-render ──
+      function applyFilters() {
+        let result = [...allPackages];
+
+        if (activeDestinations.size > 0)
+          result = result.filter(p => activeDestinations.has(p.destination));
+
+        if (activeTypes.size > 0)
+          result = result.filter(p => activeTypes.has(p.type));
+
+        // Sort
+        const sort = document.getElementById("pkgSort").value;
+        if (sort === "price-asc" || sort === "price-desc") {
+          const toNum = s => parseInt(s.replace(/[^0-9]/g, ""), 10);
+          result.sort((a, b) => {
+            const diff = toNum(a.startingFrom) - toNum(b.startingFrom);
+            return sort === "price-asc" ? diff : -diff;
+          });
+        }
+
+        updateChips();
+        renderSections(result);
+      }
+
+      // ── Active filter chips ──
+      function updateChips() {
+        const container = document.getElementById("pkgActiveFilters");
+        container.innerHTML = "";
+
+        activeDestinations.forEach(dest => {
+          const btn = document.createElement("button");
+          btn.className = "pkg-chip";
+          btn.innerHTML = `${dest} <span>✕</span>`;
+          btn.addEventListener("click", () => {
+            activeDestinations.delete(dest);
+            const cb = document.querySelector(`#destinationFilters input[value="${dest}"]`);
+            if (cb) cb.checked = false;
+            applyFilters();
+          });
+          container.appendChild(btn);
+        });
+
+        activeTypes.forEach(type => {
+          const btn = document.createElement("button");
+          btn.className = "pkg-chip";
+          btn.innerHTML = `${type} <span>✕</span>`;
+          btn.addEventListener("click", () => {
+            activeTypes.delete(type);
+            const cb = document.querySelector(`#typeFilters input[value="${type}"]`);
+            if (cb) cb.checked = false;
+            applyFilters();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      // ── Dual range slider ──
+      function initRangeSlider() {
+        const minR = document.getElementById("pkgMinRange");
+        const maxR = document.getElementById("pkgMaxRange");
+        const fill = document.getElementById("pkgRangeFill");
+        function update() {
+          let min = parseInt(minR.value), max = parseInt(maxR.value);
+          if (min > max) { const t = min; min = max; max = t; minR.value = min; maxR.value = max; }
+          const pMin = ((min - 3) / 12) * 100;
+          const pMax = ((max - 3) / 12) * 100;
+          fill.style.left  = pMin + "%";
+          fill.style.right = (100 - pMax) + "%";
+        }
+        minR.addEventListener("input", update);
+        maxR.addEventListener("input", update);
+        update();
+      }
+
+      // ── Mobile sidebar ──
+      function initSidebarToggle() {
+        const sidebar  = document.getElementById("pkgSidebar");
+        const overlay  = document.getElementById("pkgSidebarOverlay");
+        const toggle   = document.getElementById("pkgFilterToggle");
+        const closeBtn = document.getElementById("pkgSidebarClose");
+
+        const openSidebar  = () => { sidebar.classList.add("open");    overlay.classList.add("open");    document.body.style.overflow = "hidden"; };
+        const closeSidebar = () => { sidebar.classList.remove("open"); overlay.classList.remove("open"); document.body.style.overflow = ""; };
+
+        toggle.addEventListener("click",   openSidebar);
+        closeBtn.addEventListener("click", closeSidebar);
+        overlay.addEventListener("click",  closeSidebar);
+      }
+
+      // ── "View Tour" click — navigate to tour detail page ──
+      function handleViewTour(id) {
+        window.location.href = `tour-detail.html?id=${id}`;
+      }
+
+      // ── Show skeletons while fetching ──
+      function showSkeletons() {
+        document.getElementById("pkgSectionsRoot").innerHTML =
+          `<div class="pkg-cards-grid">${buildSkeletons(6)}</div>`;
+      }
+
+      // ── Main bootstrap: fetch packages.json and render ──
+      async function loadPackages() {
+        showSkeletons();
+        try {
+          const res  = await fetch(PACKAGES_JSON_URL);
+          if (!res.ok) throw new Error(`HTTP ${res.status} – ${res.statusText}`);
+          const data = await res.json();
+
+          allSections = data.sections;
+
+          // Flatten into a single array, attaching section metadata
+          allPackages = [];
+          allSections.forEach(sec => {
+            sec.packages.forEach(pkg => {
+              allPackages.push({ ...pkg, _sectionId: sec.id });
+            });
+          });
+
+          populateSidebarFilters();
+          initRangeSlider();
+          initSidebarToggle();
+
+          document.getElementById("pkgSort").addEventListener("change", applyFilters);
+
+          applyFilters(); // initial render, no filters active
+
+        } catch (err) {
+          console.error("Failed to load packages.json:", err);
+          document.getElementById("pkgSectionsRoot").innerHTML = `
+            <div class="pkg-empty">
+              ⚠️ Could not load packages. Please refresh and try again.<br>
+              <small style="color:#bbb;margin-top:0.5rem;display:block;">${err.message}</small>
+            </div>`;
+          document.getElementById("pkgResultCount").textContent = "0";
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", loadPackages);
+    </script>
+
+  </body>
+</html>

@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./assets/css/output.css" />
+  </head>
+  <body class="bg-[#efefef]">
+    <nav class="bg-gray-100 px-6 py-3 flex justify-between items-center">
+      <!-- Left Section: Logo and Text -->
+      <div class="flex items-center gap-3">
+        <img
+          src="/public/assets/images/logo-flower-aeon.png"
+          alt="Logo"
+          class="h-8 w-8"
+        />
+        <h1 class="text-black font-bold text-lg">AEON Travels & Tours</h1>
+      </div>
+
+      <!-- Right Section: Icons and Currency Dropdown -->
+      <div class="flex items-center gap-4">
+        <!-- Link Icon -->
+        <a
+          href="#"
+          class="border border-gray-400 rounded-full p-2 hover:bg-gray-300 transition duration-300"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+          >
+            <path
+              fill="currentColor"
+              d="M15.729 3.884c1.434-1.44 3.532-1.47 4.693-.304c1.164 1.168 1.133 3.28-.303 4.72l-2.423 2.433a.75.75 0 0 0 1.062 1.059l2.424-2.433c1.911-1.919 2.151-4.982.303-6.838c-1.85-1.857-4.907-1.615-6.82.304L9.819 7.692c-1.911 1.919-2.151 4.982-.303 6.837a.75.75 0 1 0 1.063-1.058c-1.164-1.168-1.132-3.28.303-4.72z"
+            />
+            <path
+              fill="currentColor"
+              d="M14.485 9.47a.75.75 0 0 0-1.063 1.06c1.164 1.168 1.133 3.279-.303 4.72l-4.847 4.866c-1.435 1.44-3.533 1.47-4.694.304c-1.164-1.168-1.132-3.28.303-4.72l2.424-2.433a.75.75 0 0 0-1.063-1.059l-2.424 2.433c-1.911 1.92-2.151 4.982-.303 6.838c1.85 1.858 4.907 1.615 6.82-.304l4.847-4.867c1.911-1.918 2.151-4.982.303-6.837"
+            />
+          </svg>
+        </a>
+
+        <!-- Mail Icon -->
+        <a
+          href="#"
+          class="border border-gray-400 rounded-full p-2 hover:bg-gray-300 transition duration-300"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+          >
+            <g fill="none" stroke="currentColor" stroke-width="1.5">
+              <path
+                d="M2 12c0-3.771 0-5.657 1.172-6.828S6.229 4 10 4h4c3.771 0 5.657 0 6.828 1.172S22 8.229 22 12s0 5.657-1.172 6.828S17.771 20 14 20h-4c-3.771 0-5.657 0-6.828-1.172S2 15.771 2 12Z"
+              />
+              <path
+                stroke-linecap="round"
+                d="m6 8l2.159 1.8c1.837 1.53 2.755 2.295 3.841 2.295s2.005-.765 3.841-2.296L18 8"
+              />
+            </g>
+          </svg>
+        </a>
+
+        <!-- Phone Icon -->
+        <a
+          href="#"
+          class="border border-gray-400 rounded-full p-2 hover:bg-gray-300 transition duration-300"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+          >
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.5"
+              d="M14 2s2.2.2 5 3s3 5 3 5m-7.793-4.464s.99.282 2.475 1.767s1.768 2.475 1.768 2.475m-8.412-4.462l.649 1.163c.585 1.05.35 2.426-.572 3.349c0 0-1.12 1.119.91 3.148c2.028 2.028 3.147.91 3.147.91c.923-.923 2.3-1.158 3.349-.573l1.163.65c1.585.884 1.772 3.106.379 4.5c-.837.836-1.863 1.488-2.996 1.53c-1.908.073-5.149-.41-8.4-3.66c-3.25-3.251-3.733-6.492-3.66-8.4c.043-1.133.694-2.159 1.53-2.996c1.394-1.393 3.616-1.206 4.5.38Z"
+            />
+          </svg>
+        </a>
+
+        <!-- Currency Dropdown -->
+        <div class="relative">
+          <button
+            id="currencyButton"
+            class="border border-gray-400 rounded-full px-4 py-2 flex items-center space-x-2 hover:bg-gray-300"
+          >
+            <span id="currencyText">USD</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div
+            id="currencyDropdown"
+            class="absolute right-0 mt-2 w-32 bg-white border border-gray-300 rounded-lg shadow-lg hidden"
+          >
+            <ul class="py-1 text-sm">
+              <li>
+                <a
+                  href="#"
+                  class="currency-item block px-4 py-2 text-gray-700 hover:bg-gray-100"
+                  >USD</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="currency-item block px-4 py-2 text-gray-700 hover:bg-gray-100"
+                  >EUR</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="currency-item block px-4 py-2 text-gray-700 hover:bg-gray-100"
+                  >LKR</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="currency-item block px-4 py-2 text-gray-700 hover:bg-gray-100"
+                  >GBP</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <section
+      class="relative h-[90vh] bg-cover bg-center rounded-[40px] mb-[10vh] mx-10"
+      style="
+        background-image: url(&quot;/public/assets/images/Home_Image.jpg&quot;);
+      "
+    >
+      <!-- Black Overlay -->
+      <div class="absolute inset-0 bg-black/60 rounded-[40px]"></div>
+
+      <!-- Top Navigation (Hamburger Icon) -->
+      <div class="absolute top-4 right-4 z-10">
+        <button id="menuToggle" class="text-black rounded-full p-1 bg-white">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="64"
+            height="64"
+            viewBox="0 0 24 24"
+          >
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.5"
+              d="M4 7h3m13 0h-9m9 10h-3M4 17h9m-9-5h16"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Main Content -->
+      <div
+        class="absolute inset-0 flex flex-col justify-center items-start p-8 text-white z-10 mt-[-10vh]"
+      >
+        <h1 class="text-6xl font-bold leading-tight tracking-tight">
+          With One <span class="text-[#219A00]">Click.</span><br />
+          Plan Your Next Trip <br />
+          With Us
+        </h1>
+        <p class="mt-4 text-xl">Find and Book Your Perfect Destination...</p>
+
+        <!-- CTA Button -->
+        <a
+          href="#find-more"
+          class="mt-6 inline-block bg-blue-500 text-white py-3 px-6 rounded-full text-lg font-semibold hover:bg-blue-600 transition duration-300"
+        >
+          Find More ...
+        </a>
+
+        <!-- Location Tag -->
+        <div class="mt-20 flex items-center space-x-2">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+          >
+            <!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ -->
+            <path
+              fill="currentColor"
+              d="m19.184 7.805l-2.965-2.967c-2.027-2.03-3.04-3.043-4.129-2.803s-1.581 1.587-2.568 4.28l-.668 1.823c-.263.718-.395 1.077-.632 1.355a2 2 0 0 1-.36.332c-.296.213-.664.314-1.4.517c-1.66.458-2.491.687-2.804 1.23a1.53 1.53 0 0 0-.204.773c.004.627.613 1.236 1.83 2.455L6.7 16.216l-4.476 4.48a.764.764 0 0 0 1.08 1.08l4.475-4.48l1.466 1.468c1.226 1.226 1.839 1.84 2.47 1.84c.265 0 .526-.068.757-.2c.548-.313.778-1.149 1.239-2.822c.202-.735.303-1.102.515-1.399q.14-.194.322-.352c.275-.238.632-.372 1.345-.64l1.844-.693c2.664-1 3.996-1.501 4.23-2.586c.235-1.086-.77-2.093-2.783-4.107"
+            />
+          </svg>
+          <span class="text-[10px]"
+            >Nine Arch Bridge, Ella, Kandy, Sri Lanka</span
+          >
+        </div>
+      </div>
+
+      <!-- "Next Destination" Card -->
+      <div class="absolute bottom-50 right-4 rounded-xl shadow-lg p-4 z-20">
+        <div
+          class="mt-2 mb-1 text-left text-white flex align-middle justify-baseline items-center gap-2"
+        >
+          <svg
+            class="text-[#005ea6] bg-white rounded-full"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+          >
+            <!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ -->
+            <path
+              fill="currentColor"
+              fill-rule="evenodd"
+              d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10M10.861 9.363l-.13.235c-.145.259-.217.388-.329.473s-.252.117-.532.18l-.254.058c-.984.222-1.476.334-1.593.71c-.117.377.218.769.889 1.553l.174.203c.19.223.285.334.328.472s.029.287 0 .584l-.026.27c-.102 1.047-.152 1.57.154 1.803s.767.02 1.688-.403l.239-.11c.261-.12.392-.181.531-.181s.27.06.531.18l.239.11c.92.425 1.382.637 1.688.404s.256-.756.154-1.802l-.026-.271c-.029-.297-.043-.446 0-.584s.138-.25.328-.472l.174-.203c.67-.784 1.006-1.176.889-1.553c-.117-.376-.609-.488-1.593-.71l-.254-.058c-.28-.063-.42-.095-.532-.18s-.184-.214-.328-.473l-.131-.235C12.632 8.454 12.379 8 12 8s-.632.454-1.139 1.363"
+              clip-rule="evenodd"
+            />
+          </svg>
+          <p class="font-semibold text-sm">Next Destination</p>
+        </div>
+        <div
+          class="w-50 h-28 bg-cover rounded-xl relative"
+          style="
+            background-image: url(&quot;/public/assets/images/Home_Image.jpg&quot;);
+          "
+        >
+          <h5
+            class="bg-white w-max px-2 py-1 rounded-2xl text-[12px] font-bold bottom-2 left-2 absolute"
+          >
+            Addems Peak
+          </h5>
+        </div>
+      </div>
+
+      <!-- "Get A Quote" Form (Floating) -->
+      <div
+        class="absolute left-1/2 -translate-x-1/2 w-[90%] bg-white shadow-2xl p-8 rounded-[40px] bottom-[-12%] z-10"
+      >
+        <div class="flex justify-between items-center">
+          <h2 class="text-2xl font-bold text-black">
+            Get A <span class="text-[#219A00]">Quote</span>
+          </h2>
+          <button class="text-[#219A00]">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+            >
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="1.5"
+                d="M4 7h3m13 0h-9m9 10h-3M4 17h9m-9-5h16"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Form -->
+        <form
+          id="quoteForm"
+          action="#"
+          method="POST"
+          class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-6"
+        >
+          <input
+            type="text"
+            name="name"
+            placeholder="Name"
+            class="border-b border-gray-300 p-2 text-gray-700 focus:outline-none focus:border-[#219A00]"
+          />
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            class="border-b border-gray-300 p-2 text-gray-700 focus:outline-none focus:border-[#219A00]"
+          />
+          <input
+            type="tel"
+            name="mobile"
+            placeholder="Mobile Number"
+            class="border-b border-gray-300 p-2 text-gray-700 focus:outline-none focus:border-[#219A00]"
+          />
+          <input
+            type="text"
+            name="destination"
+            placeholder="Destination"
+            class="border-b border-gray-300 p-2 text-gray-700 focus:outline-none focus:border-[#219A00]"
+          />
+        </form>
+        <!-- Footer Row -->
+        <div class="flex justify-between items-center mt-6">
+          <button
+            class="text-[#219A00] py-2 px-4 rounded-full border border-[#219A00] hover:bg-[#219A00] hover:text-white transition duration-300"
+          >
+            How it works?
+          </button>
+          <p class="text-sm mt-2 text-center text-gray-400">
+            We will contact you within 24 hrs.
+          </p>
+          <button
+            type="submit"
+            class="bg-[#219A00] text-white py-2 px-4 rounded-full hover:bg-[#8caf2b] transition duration-300"
+          >
+            Submit
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- HOW IT WORKS -->
+    <section class="bg-[#efefef] pt-20 overflow-hidden h-[50vh]">
+      <div
+        class="max-w-7xl mx-auto flex items-start gap-20 px-10 vh-[50vh] mb-5"
+      >
+        <!-- Left Woman Image -->
+        <div class="w-max">
+          <img
+            src="/public/assets/images/welcome-img.png"
+            alt="Welcome"
+            class="h-[50vh] object-contain"
+          />
+        </div>
+
+        <!-- Right Content -->
+        <div class="w-2/3">
+          <!-- Heading -->
+          <h1 class="text-5xl font-bold text-black">Welcome,</h1>
+
+          <p class="text-lg text-gray-700 mt-5 font-semibold">
+            And, Let’s explore how this works
+          </p>
+
+          <!-- Steps Container -->
+          <div class="relative mt-4 mx-5">
+            <!-- Dotted Line -->
+            <div
+              class="absolute top-12 left-0 right-0 border-t-4 border-dotted border-[#219A00] z-0"
+            ></div>
+
+            <!-- Steps -->
+            <div class="relative z-10 grid grid-cols-4 gap-20 mx-auto">
+              <!-- STEP 1 -->
+              <div class="flex flex-col bg-gray-100 items-center text-center">
+                <div
+                  class="bg-[#B0FF9B] w-24 h-24 rounded-full flex items-center justify-center"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="64"
+                    height="64"
+                    viewBox="0 0 24 24"
+                  >
+                    <!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ -->
+                    <path
+                      fill="currentColor"
+                      fill-rule="evenodd"
+                      d="M9.945 1.25h4.11c1.368 0 2.47 0 3.337.117c.9.12 1.658.38 2.26.981c.602.602.86 1.36.982 2.26c.116.867.116 1.97.116 3.337v8.11c0 1.367 0 2.47-.116 3.337c-.121.9-.38 1.658-.982 2.26s-1.36.86-2.26.982c-.867.116-1.97.116-3.337.116h-4.11c-1.367 0-2.47 0-3.337-.116c-.9-.122-1.658-.38-2.26-.982s-.86-1.36-.981-2.26a12 12 0 0 1-.082-.943a.75.75 0 0 1-.016-.392a66 66 0 0 1-.019-2.002v-8.11c0-1.367 0-2.47.117-3.337c.12-.9.38-1.658.982-2.26c.601-.602 1.36-.86 2.26-.981c.866-.117 1.969-.117 3.336-.117m-5.168 17c.015.353.039.664.076.942c.099.734.28 1.122.556 1.399c.277.277.666.457 1.4.556c.755.101 1.756.103 3.191.103h4c1.436 0 2.437-.002 3.192-.103c.734-.099 1.122-.28 1.4-.556c.196-.196.343-.449.448-.841H8a.75.75 0 0 1 0-1.5h11.223c.019-.431.025-.925.026-1.5H7.898c-.978 0-1.32.006-1.582.077a2.25 2.25 0 0 0-1.54 1.422m14.473-3H7.782c-.818 0-1.376 0-1.855.128a3.8 3.8 0 0 0-1.177.548V8c0-1.435.002-2.437.103-3.192c.099-.734.28-1.122.556-1.399c.277-.277.666-.457 1.4-.556c.755-.101 1.756-.103 3.191-.103h4c1.436 0 2.437.002 3.192.103c.734.099 1.122.28 1.4.556c.276.277.456.665.555 1.4c.102.754.103 1.756.103 3.191zM7.25 7A.75.75 0 0 1 8 6.25h8a.75.75 0 0 1 0 1.5H8A.75.75 0 0 1 7.25 7m0 3.5A.75.75 0 0 1 8 9.75h5a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <p class="mt-4 text-sm font-medium">
+                  Submit the quotation form
+                </p>
+              </div>
+
+              <!-- STEP 2 -->
+              <div class="flex flex-col bg-gray-100 items-center text-center">
+                <div
+                  class="bg-[#B0FF9B] w-24 h-24 rounded-full flex items-center justify-center"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="64"
+                    height="64"
+                    viewBox="0 0 24 24"
+                  >
+                    <!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ -->
+                    <g fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path
+                        stroke-linecap="round"
+                        d="M8 13h8c1.71 0 3.15 1.28 3.35 2.98L20 21.5M8 13a7.46 7.46 0 0 1-5.618-5.472L2 6m6 7v5c0 1.886 0 2.828.586 3.414S10.114 22 12 22s2.828 0 3.414-.586S16 19.886 16 18v-1"
+                      />
+                      <circle cx="12" cy="6" r="4" />
+                    </g>
+                  </svg>
+                </div>
+                <p class="mt-4 text-sm font-medium">
+                  Our Experts will examine the request
+                </p>
+              </div>
+
+              <!-- STEP 3 -->
+              <div class="flex flex-col bg-gray-100 items-center text-center">
+                <div
+                  class="bg-[#B0FF9B] w-24 h-24 rounded-full flex items-center justify-center"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="64"
+                    height="64"
+                    viewBox="0 0 24 24"
+                  >
+                    <!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ -->
+                    <g fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path
+                        d="M10.861 3.363C11.368 2.454 11.621 2 12 2s.632.454 1.139 1.363l.13.235c.145.259.217.388.329.473s.252.117.532.18l.254.058c.984.222 1.476.334 1.593.71s-.218.769-.889 1.553l-.174.203c-.19.223-.285.334-.328.472s-.029.287 0 .584l.026.27c.102 1.047.152 1.57-.154 1.803s-.767.02-1.688-.404l-.239-.11c-.261-.12-.392-.18-.531-.18s-.27.06-.531.18l-.239.11c-.92.425-1.382.637-1.688.404s-.256-.756-.154-1.802l.026-.271c.029-.297.043-.446 0-.584s-.138-.25-.328-.472l-.174-.203c-.67-.784-1.006-1.177-.889-1.553s.609-.488 1.593-.71l.254-.058c.28-.063.42-.095.532-.18s.184-.214.328-.473zm8.569 4.319c.254-.455.38-.682.57-.682s.316.227.57.682l.065.117c.072.13.108.194.164.237s.126.058.266.09l.127.028c.492.112.738.167.796.356s-.109.384-.444.776l-.087.101c-.095.112-.143.168-.164.237s-.014.143 0 .292l.013.135c.05.523.076.785-.077.901s-.383.01-.844-.202l-.12-.055c-.13-.06-.196-.09-.265-.09c-.07 0-.135.03-.266.09l-.119.055c-.46.212-.69.318-.844.202c-.153-.116-.128-.378-.077-.901l.013-.135c.014-.15.022-.224 0-.292c-.021-.07-.069-.125-.164-.237l-.087-.101c-.335-.392-.503-.588-.444-.776s.304-.244.796-.356l.127-.028c.14-.032.21-.048.266-.09c.056-.043.092-.108.164-.237zm-16 0C3.685 7.227 3.81 7 4 7s.316.227.57.682l.065.117c.072.13.108.194.164.237s.126.058.266.09l.127.028c.492.112.738.167.797.356c.058.188-.11.384-.445.776l-.087.101c-.095.112-.143.168-.164.237s-.014.143 0 .292l.013.135c.05.523.076.785-.077.901s-.384.01-.844-.202l-.12-.055c-.13-.06-.196-.09-.265-.09c-.07 0-.135.03-.266.09l-.119.055c-.46.212-.69.318-.844.202c-.153-.116-.128-.378-.077-.901l.013-.135c.014-.15.022-.224 0-.292c-.021-.07-.069-.125-.164-.237l-.087-.101c-.335-.392-.503-.588-.445-.776c.059-.189.305-.244.797-.356l.127-.028c.14-.032.21-.048.266-.09c.056-.043.092-.108.164-.237z"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        d="M5 20.388h2.26c1.01 0 2.033.106 3.016.308a14.9 14.9 0 0 0 5.33.118c.868-.14 1.72-.355 2.492-.727c.696-.337 1.549-.81 2.122-1.341c.572-.53 1.168-1.397 1.59-2.075c.364-.582.188-1.295-.386-1.728a1.89 1.89 0 0 0-2.22 0l-1.807 1.365c-.7.53-1.465 1.017-2.376 1.162q-.165.026-.345.047m0 0l-.11.012m.11-.012a1 1 0 0 0 .427-.24a1.49 1.49 0 0 0 .126-2.134a1.9 1.9 0 0 0-.45-.367c-2.797-1.669-7.15-.398-9.779 1.467m9.676 1.274a.5.5 0 0 1-.11.012m0 0a9.3 9.3 0 0 1-1.814.004"
+                      />
+                      <rect width="3" height="8" x="2" y="14" rx="1.5" />
+                    </g>
+                  </svg>
+                </div>
+                <p class="mt-4 text-sm font-medium">
+                  We will provide you with a quote
+                </p>
+              </div>
+
+              <!-- STEP 4 -->
+              <div class="flex flex-col bg-gray-100 items-center text-center">
+                <div
+                  class="bg-[#B0FF9B] w-24 h-24 rounded-full flex items-center justify-center"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="64"
+                    height="64"
+                    viewBox="0 0 24 24"
+                  >
+                    <!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ -->
+                    <g fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path
+                        stroke-linecap="round"
+                        d="M14.004 4H9.996C6.218 4 4.33 4 3.156 5.172c-.88.877-1.1 2.154-1.156 4.322c-.007.278.221.5.49.571A2 2 0 0 1 3.986 12c0 .929-.634 1.71-1.494 1.935c-.27.07-.498.292-.49.57c.055 2.17.276 3.446 1.154 4.323M18 4.1c1.309.128 2.189.417 2.845 1.072c.878.877 1.1 2.154 1.155 4.322c.007.278-.221.5-.49.571A2 2 0 0 0 20.014 12c0 .929.634 1.71 1.494 1.935c.27.07.498.292.49.57c-.055 2.17-.276 3.446-1.154 4.323C19.67 20 17.782 20 14.004 20H9.996C8.83 20 7.841 20 7 19.965"
+                      />
+                      <path
+                        d="M11.146 10.023C11.526 9.34 11.716 9 12 9s.474.34.854 1.023l.098.176c.108.194.162.29.246.354c.085.064.19.088.4.135l.19.044c.738.167 1.107.25 1.195.532s-.164.577-.667 1.165l-.13.152c-.143.167-.215.25-.247.354s-.021.215 0 .438l.02.203c.076.785.114 1.178-.115 1.352c-.23.174-.576.015-1.267-.303l-.178-.082c-.197-.09-.295-.135-.399-.135s-.202.045-.399.135l-.178.082c-.691.319-1.037.477-1.267.303s-.191-.567-.115-1.352l.02-.203c.021-.223.032-.334 0-.438s-.104-.187-.247-.354l-.13-.152c-.503-.588-.755-.882-.667-1.165c.088-.282.457-.365 1.195-.532l.19-.044c.21-.047.315-.07.4-.135c.084-.064.138-.16.246-.354z"
+                      />
+                    </g>
+                  </svg>
+                </div>
+                <p class="mt-4 text-sm font-medium">Finalize your Booking</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- EXPLORE TRENDING DESTINATIONS -->
+    <section class="bg-[#ffffff] py-24 px-10">
+      <div class="max-w-7xl mx-auto">
+        <!-- Header Row -->
+        <div class="flex justify-between items-center mb-16">
+          <!-- Left Text -->
+          <div>
+            <h2 class="text-4xl font-bold text-black">
+              Explore Trending Destinations
+            </h2>
+            <p class="text-gray-600 mt-3">
+              Find out more about our pre-made travel packages
+            </p>
+          </div>
+
+          <!-- Right Button -->
+          <button
+            class="bg-black text-white px-8 py-3 rounded-full hover:bg-gray-800 transition"
+          >
+            Find More Packages
+          </button>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="grid grid-cols-4 gap-10">
+          <!-- CARD 1 -->
+          <div class="relative rounded-2xl overflow-hidden group shadow-lg">
+            <img
+              src="https://beyondwildplaces.com/wp-content/uploads/2024/02/Things-to-do-in-Ella.jpg"
+              class="h-[350px] w-full object-cover group-hover:scale-110 transition duration-500"
+            />
+
+            <!-- Dark Gradient -->
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"
+            ></div>
+
+            <!-- Top Icon -->
+            <div class="absolute top-4 right-4 bg-white rounded-full p-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+              >
+                <!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ -->
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="1.5"
+                  d="M9.5 10h5M12 12.5v-5m-7 7.716c-.647-1.654-1-3.415-1-5.073C4 5.646 7.582 2 12 2s8 3.646 8 8.143c0 4.462-2.553 9.67-6.537 11.531a3.45 3.45 0 0 1-2.926 0C9.265 21.08 8.138 20.144 7.194 19"
+                />
+              </svg>
+            </div>
+
+            <!-- Text -->
+            <div class="absolute bottom-6 left-6 text-white">
+              <h3 class="text-2xl font-bold">Ella</h3>
+              <p class="text-sm mt-1">Explore the high lands of Sri Lanka</p>
+            </div>
+          </div>
+
+          <!-- CARD 2 -->
+          <div class="relative rounded-2xl overflow-hidden group shadow-lg">
+            <img
+              src="https://thirdeyetraveller.com/wp-content/uploads/2017/11/IMG_0015.jpg"
+              class="h-[350px] w-full object-cover group-hover:scale-110 transition duration-500"
+            />
+
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"
+            ></div>
+
+            <div class="absolute top-4 right-4 bg-white rounded-full p-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+              >
+                <!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ -->
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="1.5"
+                  d="M9.5 10h5M12 12.5v-5m-7 7.716c-.647-1.654-1-3.415-1-5.073C4 5.646 7.582 2 12 2s8 3.646 8 8.143c0 4.462-2.553 9.67-6.537 11.531a3.45 3.45 0 0 1-2.926 0C9.265 21.08 8.138 20.144 7.194 19"
+                />
+              </svg>
+            </div>
+
+            <div class="absolute bottom-6 left-6 text-white">
+              <h3 class="text-2xl font-bold">Mirissa</h3>
+              <p class="text-sm mt-1">
+                Swim with the marine life of southern coast
+              </p>
+            </div>
+          </div>
+
+          <!-- CARD 3 -->
+          <div class="relative rounded-2xl overflow-hidden group shadow-lg">
+            <img
+              src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/a9/70/52/kandy-lake-in-sri-lanka.jpg?w=700&h=400&s=1 "
+              class="h-[350px] w-full object-cover group-hover:scale-110 transition duration-500"
+            />
+
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"
+            ></div>
+
+            <div class="absolute top-4 right-4 bg-white rounded-full p-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+              >
+                <!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ -->
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="1.5"
+                  d="M9.5 10h5M12 12.5v-5m-7 7.716c-.647-1.654-1-3.415-1-5.073C4 5.646 7.582 2 12 2s8 3.646 8 8.143c0 4.462-2.553 9.67-6.537 11.531a3.45 3.45 0 0 1-2.926 0C9.265 21.08 8.138 20.144 7.194 19"
+                />
+              </svg>
+            </div>
+
+            <div class="absolute bottom-6 left-6 text-white">
+              <h3 class="text-2xl font-bold">Kandy</h3>
+              <p class="text-sm mt-1">Explore the heritage of central city</p>
+            </div>
+          </div>
+
+          <!-- CARD 4 -->
+          <div class="relative rounded-2xl overflow-hidden group shadow-lg">
+            <img
+              src="https://lakpura.com/cdn/shop/files/galle_147f8ef7-7d19-4c30-9069-eb59128e1c2c.jpg?v=1655875568&width=3840"
+              class="h-[350px] w-full object-cover group-hover:scale-110 transition duration-500"
+            />
+
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"
+            ></div>
+
+            <div class="absolute top-4 right-4 bg-white rounded-full p-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+              >
+                <!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ -->
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="1.5"
+                  d="M9.5 10h5M12 12.5v-5m-7 7.716c-.647-1.654-1-3.415-1-5.073C4 5.646 7.582 2 12 2s8 3.646 8 8.143c0 4.462-2.553 9.67-6.537 11.531a3.45 3.45 0 0 1-2.926 0C9.265 21.08 8.138 20.144 7.194 19"
+                />
+              </svg>
+            </div>
+
+            <div class="absolute bottom-6 left-6 text-white">
+              <h3 class="text-2xl font-bold">Galle</h3>
+              <p class="text-sm mt-1">Colonial history and beautiful beaches</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- WHY CHOOSE US -->
+    <section class="bg-white py-24 px-10">
+
+      <div class="max-w-6xl mx-auto bg-[#f2f2f2] rounded-[30px] p-16 flex items-center justify-between">
+
+        <!-- LEFT ICON GRID -->
+        <div class="grid grid-cols-2 gap-10">
+
+          <!-- ICON BOX -->
+          <div class="bg-[#6EE77A] w-32 h-32 rounded-2xl flex items-center justify-center shadow-sm">
+            <img src="/public/assets/icons/plane.png" class="w-14 h-14">
+          </div>
+
+          <div class="bg-[#6EE77A] w-32 h-32 rounded-2xl flex items-center justify-center shadow-sm">
+            <img src="/public/assets/icons/insurance.png" class="w-14 h-14">
+          </div>
+
+          <div class="bg-[#6EE77A] w-32 h-32 rounded-2xl flex items-center justify-center shadow-sm">
+            <img src="/public/assets/icons/briefcase.png" class="w-14 h-14">
+          </div>
+
+          <div class="bg-[#6EE77A] w-32 h-32 rounded-2xl flex items-center justify-center shadow-sm">
+            <img src="/public/assets/icons/passenger.png" class="w-14 h-14">
+          </div>
+
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="w-1/2 text-right">
+
+          <h2 class="text-4xl font-bold text-black">
+            Why Choose Us
+          </h2>
+
+          <p class="text-gray-600 mt-6 leading-relaxed">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            Maecenas tincidunt dapibus blandit. Aenean suscipit tempus purus non sodales.
+            In ultrices mauris nec diam lacinia, vitae pulvinar justo dignissim.
+            Vestibulum molestie lorem ligula, et consequat nisl ultrices imperdiet.
+          </p>
+
+          <!-- BUTTON -->
+          <button class="mt-8 bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 rounded-full flex items-center gap-3 ml-auto transition">
+
+            More About Us
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor">
+              <path stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7" />
+            </svg>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+    <script src="/public/assets/js/app.js"></script>
+  </body>
+</html>

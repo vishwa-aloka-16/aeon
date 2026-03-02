@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AEON Travels & Tours</title>
+    <link rel="stylesheet" href="./assets/css/output.css">
+  </head>
+  <body>
+    <!-- ── SIDE QUOTE OVERLAY ── -->
+    <div class="side-quote-overlay" id="sideQuoteOverlay"></div>
+
+    <!-- ── SIDE QUOTE PANEL ── -->
+    <div class="side-quote-panel" id="sideQuotePanel">
+      <div class="side-quote-header">
+        <h3>Get A <span>Quote</span></h3>
+        <button class="side-quote-close" id="sideQuoteClose">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form class="side-quote-form" id="sideQuoteForm">
+        <div>
+          <label>Your Name</label>
+          <input type="text" name="name" placeholder="John Smith" />
+        </div>
+        <div>
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="john@example.com" />
+        </div>
+        <div>
+          <label>Mobile Number</label>
+          <input type="tel" name="mobile" placeholder="+1 234 567 890" />
+        </div>
+        <div>
+          <label>Destination</label>
+          <input
+            type="text"
+            name="destination"
+            placeholder="e.g. Ella, Sri Lanka"
+          />
+        </div>
+        <p class="side-quote-note">We will contact you within 24 hrs.</p>
+        <button type="submit" class="side-quote-submit">Submit Request</button>
+      </form>
+    </div>
+
+    <!-- ── FLOATING SIDE QUOTE BUTTON ── -->
+    <button class="side-quote-btn" id="sideQuoteBtn">Get a Quote</button>
+
+    <!-- NAV -->
+    <nav>
+      <div class="nav-logo">
+        <img
+          src="/public/assets/images/logo-flower-aeon.png"
+          alt="Logo"
+          style="height: 2rem; width: 2rem"
+        />
+        <h1 class="nav-brand">AEON Travels &amp; Tours</h1>
+      </div>
+      <div class="nav-actions">
+        <a href="#" class="nav-icon-btn" title="Share">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+          >
+            <path
+              fill="currentColor"
+              d="M15.729 3.884c1.434-1.44 3.532-1.47 4.693-.304c1.164 1.168 1.133 3.28-.303 4.72l-2.423 2.433a.75.75 0 0 0 1.062 1.059l2.424-2.433c1.911-1.919 2.151-4.982.303-6.838c-1.85-1.857-4.907-1.615-6.82.304L9.819 7.692c-1.911 1.919-2.151 4.982-.303 6.837a.75.75 0 1 0 1.063-1.058c-1.164-1.168-1.132-3.28.303-4.72z"
+            />
+            <path
+              fill="currentColor"
+              d="M14.485 9.47a.75.75 0 0 0-1.063 1.06c1.164 1.168 1.133 3.279-.303 4.72l-4.847 4.866c-1.435 1.44-3.533 1.47-4.694.304c-1.164-1.168-1.132-3.28.303-4.72l2.424-2.433a.75.75 0 0 0-1.063-1.059l-2.424 2.433c-1.911 1.92-2.151 4.982-.303 6.838c1.85 1.858 4.907 1.615 6.82-.304l4.847-4.867c1.911-1.918 2.151-4.982.303-6.837"
+            />
+          </svg>
+        </a>
+        <a href="#" class="nav-icon-btn" title="Email">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+          >
+            <g fill="none" stroke="currentColor" stroke-width="1.5">
+              <path
+                d="M2 12c0-3.771 0-5.657 1.172-6.828S6.229 4 10 4h4c3.771 0 5.657 0 6.828 1.172S22 8.229 22 12s0 5.657-1.172 6.828S17.771 20 14 20h-4c-3.771 0-5.657 0-6.828-1.172S2 15.771 2 12Z"
+              />
+              <path
+                stroke-linecap="round"
+                d="m6 8l2.159 1.8c1.837 1.53 2.755 2.295 3.841 2.295s2.005-.765 3.841-2.296L18 8"
+              />
+            </g>
+          </svg>
+        </a>
+        <a href="#" class="nav-icon-btn" title="Call">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+          >
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.5"
+              d="M14 2s2.2.2 5 3s3 5 3 5m-7.793-4.464s.99.282 2.475 1.767s1.768 2.475 1.768 2.475m-8.412-4.462l.649 1.163c.585 1.05.35 2.426-.572 3.349c0 0-1.12 1.119.91 3.148c2.028 2.028 3.147.91 3.147.91c.923-.923 2.3-1.158 3.349-.573l1.163.65c1.585.884 1.772 3.106.379 4.5c-.837.836-1.863 1.488-2.996 1.53c-1.908.073-5.149-.41-8.4-3.66c-3.25-3.251-3.733-6.492-3.66-8.4c.043-1.133.694-2.159 1.53-2.996c1.394-1.393 3.616-1.206 4.5.38Z"
+            />
+          </svg>
+        </a>
+        <div class="currency-wrap">
+          <button id="currencyButton">
+            <span id="currencyText">USD</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4"
+              width="16"
+              height="16"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </button>
+          <div id="currencyDropdown">
+            <ul style="padding: 0.25rem 0; list-style: none">
+              <li><a href="#" class="currency-item">USD</a></li>
+              <li><a href="#" class="currency-item">EUR</a></li>
+              <li><a href="#" class="currency-item">LKR</a></li>
+              <li><a href="#" class="currency-item">GBP</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MOBILE DRAWER -->
+    <div class="nav-drawer" id="navDrawer">
+      <div class="nav-drawer-overlay" id="drawerOverlay"></div>
+      <div class="nav-drawer-panel">
+        <button class="drawer-close" id="drawerClose">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <a href="#" class="drawer-link">Home</a>
+        <a href="#" class="drawer-link">Destinations</a>
+        <a href="#" class="drawer-link">Packages</a>
+        <a href="#" class="drawer-link">About Us</a>
+        <a href="#" class="drawer-link">Contact</a>
+        <!-- Get a Quote in drawer too -->
+        <a
+          href="#"
+          class="drawer-link"
+          style="color: #219a00; font-weight: 800"
+          onclick="
+            openSideQuote();
+            document.getElementById('navDrawer').classList.remove('open');
+          "
+          >✦ Get a Quote</a
+        >
+      </div>
+    </div>
+
+    <!-- HERO + QUOTE WRAPPER -->
+    <div class="hero-wrapper" id="find-more">
+      <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <button id="menuToggle">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+          >
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.5"
+              d="M4 7h3m13 0h-9m9 10h-3M4 17h9m-9-5h16"
+            />
+          </svg>
+        </button>
+        <div class="hero-content">
+          <h1>
+            With One <span style="color: #219a00">Click.</span><br />
+            Plan Your Next Trip <br />With Us
+          </h1>
+          <p>Find and Book Your Perfect Destination...</p>
+          <a href="#quote" class="hero-cta">Find More ...</a>
+          <div class="hero-location">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+            >
+              <path
+                fill="currentColor"
+                d="m19.184 7.805l-2.965-2.967c-2.027-2.03-3.04-3.043-4.129-2.803s-1.581 1.587-2.568 4.28l-.668 1.823c-.263.718-.395 1.077-.632 1.355a2 2 0 0 1-.36.332c-.296.213-.664.314-1.4.517c-1.66.458-2.491.687-2.804 1.23a1.53 1.53 0 0 0-.204.773c.004.627.613 1.236 1.83 2.455L6.7 16.216l-4.476 4.48a.764.764 0 0 0 1.08 1.08l4.475-4.48l1.466 1.468c1.226 1.226 1.839 1.84 2.47 1.84c.265 0 .526-.068.757-.2c.548-.313.778-1.149 1.239-2.822c.202-.735.303-1.102.515-1.399q.14-.194.322-.352c.275-.238.632-.372 1.345-.64l1.844-.693c2.664-1 3.996-1.501 4.23-2.586c.235-1.086-.77-2.093-2.783-4.107"
+              />
+            </svg>
+            <span>Nine Arch Bridge, Ella, Kandy, Sri Lanka</span>
+          </div>
+        </div>
+
+        <!-- Next Destination Card — desktop only inside hero -->
+        <div class="next-dest-card next-dest-desktop">
+          <div class="next-dest-label">
+            <svg
+              style="color: #005ea6; background: #fff; border-radius: 50%"
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+            >
+              <path
+                fill="currentColor"
+                fill-rule="evenodd"
+                d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10M10.861 9.363l-.13.235c-.145.259-.217.388-.329.473s-.252.117-.532.18l-.254.058c-.984.222-1.476.334-1.593.71c-.117.377.218.769.889 1.553l.174.203c.19.223.285.334.328.472s.029.287 0 .584l-.026.27c-.102 1.047-.152 1.57.154 1.803s.767.02 1.688-.403l.239-.11c.261-.12.392-.181.531-.181s.27.06.531.18l.239.11c.92.425 1.382.637 1.688.404s.256-.756.154-1.802l-.026-.271c-.029-.297-.043-.446 0-.584s.138-.25.328-.472l.174-.203c.67-.784 1.006-1.176.889-1.553c-.117-.376-.609-.488-1.593-.71l-.254-.058c-.28-.063-.42-.095-.532-.18s-.184-.214-.328-.473l-.131-.235C12.632 8.454 12.379 8 12 8s-.632.454-1.139 1.363"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <p style="font-weight: 600; font-size: 0.8rem">Next Destination</p>
+          </div>
+          <div class="next-dest-img-wrap">
+            <h5>Adam's Peak</h5>
+          </div>
+        </div>
+
+        <!-- QUOTE CARD — desktop: absolute at bottom of hero -->
+        <div class="quote-card quote-card-desktop" id="quote">
+          <div class="quote-card-header">
+            <h2>Get A <span style="color: #219a00">Quote</span></h2>
+            <button
+              style="
+                background: none;
+                border: none;
+                cursor: pointer;
+                color: #219a00;
+              "
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="1.5"
+                  d="M4 7h3m13 0h-9m9 10h-3M4 17h9m-9-5h16"
+                />
+              </svg>
+            </button>
+          </div>
+          <form id="quoteForm" class="quote-form">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="email" name="email" placeholder="Email Address" />
+            <input type="tel" name="mobile" placeholder="Mobile Number" />
+            <input type="text" name="destination" placeholder="Destination" />
+          </form>
+          <div class="quote-footer">
+            <button class="btn-outline-green" type="button">
+              How it works?
+            </button>
+            <p class="quote-note">We will contact you within 24 hrs.</p>
+            <button class="btn-green" type="submit" form="quoteForm">
+              Submit
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Spacer for desktop quote card overlap -->
+      <div class="quote-card-spacer"></div>
+
+      <!-- MOBILE ONLY: Next Dest + Quote Card flow naturally BELOW hero
+      <div class="mobile-below-hero">
+        <div class="next-dest-card next-dest-mobile">
+          <div class="next-dest-label">
+            <svg
+              style="color: #005ea6; background: #fff; border-radius: 50%"
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+            >
+              <path
+                fill="currentColor"
+                fill-rule="evenodd"
+                d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10M10.861 9.363l-.13.235c-.145.259-.217.388-.329.473s-.252.117-.532.18l-.254.058c-.984.222-1.476.334-1.593.71c-.117.377.218.769.889 1.553l.174.203c.19.223.285.334.328.472s.029.287 0 .584l-.026.27c-.102 1.047-.152 1.57.154 1.803s.767.02 1.688-.403l.239-.11c.261-.12.392-.181.531-.181s.27.06.531.18l.239.11c.92.425 1.382.637 1.688.404s.256-.756.154-1.802l-.026-.271c-.029-.297-.043-.446 0-.584s.138-.25.328-.472l.174-.203c.67-.784 1.006-1.176.889-1.553c-.117-.376-.609-.488-1.593-.71l-.254-.058c-.28-.063-.42-.095-.532-.18s-.184-.214-.328-.473l-.131-.235C12.632 8.454 12.379 8 12 8s-.632.454-1.139 1.363"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <p style="font-weight: 600; font-size: 0.8rem">Next Destination</p>
+          </div>
+          <div class="next-dest-img-wrap">
+            <h5>Adam's Peak</h5>
+          </div>
+        </div>
+
+        <div class="quote-card">
+          <div class="quote-card-header">
+            <h2>Get A <span style="color: #219a00">Quote</span></h2>
+          </div>
+          <form id="quoteFormMobile" class="quote-form">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="email" name="email" placeholder="Email Address" />
+            <input type="tel" name="mobile" placeholder="Mobile Number" />
+            <input type="text" name="destination" placeholder="Destination" />
+          </form>
+          <div class="quote-footer">
+            <button class="btn-outline-green" type="button">
+              How it works?
+            </button>
+            <p class="quote-note">We will contact you within 24 hrs.</p>
+            <button class="btn-green" type="submit" form="quoteFormMobile">
+              Submit
+            </button>
+          </div>
+        </div>
+      </div> -->
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <section class="hiw-section">
+      <div class="hiw-inner">
+        <div class="hiw-image">
+          <img src="/public/assets/images/welcome-img.png" alt="Welcome" />
+        </div>
+        <div class="hiw-content">
+          <h1>Welcome,</h1>
+          <p>And, Let's explore how this works</p>
+          <div class="hiw-steps-wrap">
+            <div class="hiw-steps">
+              <div class="hiw-step">
+                <div class="hiw-step-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="52"
+                    height="52"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      fill="currentColor"
+                      fill-rule="evenodd"
+                      d="M9.945 1.25h4.11c1.368 0 2.47 0 3.337.117c.9.12 1.658.38 2.26.981c.602.602.86 1.36.982 2.26c.116.867.116 1.97.116 3.337v8.11c0 1.367 0 2.47-.116 3.337c-.121.9-.38 1.658-.982 2.26s-1.36.86-2.26.982c-.867.116-1.97.116-3.337.116h-4.11c-1.367 0-2.47 0-3.337-.116c-.9-.122-1.658-.38-2.26-.982s-.86-1.36-.981-2.26a12 12 0 0 1-.082-.943a.75.75 0 0 1-.016-.392a66 66 0 0 1-.019-2.002v-8.11c0-1.367 0-2.47.117-3.337c.12-.9.38-1.658.982-2.26c.601-.602 1.36-.86 2.26-.981c.866-.117 1.969-.117 3.336-.117m-5.168 17c.015.353.039.664.076.942c.099.734.28 1.122.556 1.399c.277.277.666.457 1.4.556c.755.101 1.756.103 3.191.103h4c1.436 0 2.437-.002 3.192-.103c.734-.099 1.122-.28 1.4-.556c.196-.196.343-.449.448-.841H8a.75.75 0 0 1 0-1.5h11.223c.019-.431.025-.925.026-1.5H7.898c-.978 0-1.32.006-1.582.077a2.25 2.25 0 0 0-1.54 1.422m14.473-3H7.782c-.818 0-1.376 0-1.855.128a3.8 3.8 0 0 0-1.177.548V8c0-1.435.002-2.437.103-3.192c.099-.734.28-1.122.556-1.399c.277-.277.666-.457 1.4-.556c.755-.101 1.756-.103 3.191-.103h4c1.436 0 2.437.002 3.192.103c.734.099 1.122.28 1.4.556c.276.277.456.665.555 1.4c.102.754.103 1.756.103 3.191zM7.25 7A.75.75 0 0 1 8 6.25h8a.75.75 0 0 1 0 1.5H8A.75.75 0 0 1 7.25 7m0 3.5A.75.75 0 0 1 8 9.75h5a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <p>Submit the quotation form</p>
+              </div>
+              <div class="hiw-step">
+                <div class="hiw-step-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="52"
+                    height="52"
+                    viewBox="0 0 24 24"
+                  >
+                    <g fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path
+                        stroke-linecap="round"
+                        d="M8 13h8c1.71 0 3.15 1.28 3.35 2.98L20 21.5M8 13a7.46 7.46 0 0 1-5.618-5.472L2 6m6 7v5c0 1.886 0 2.828.586 3.414S10.114 22 12 22s2.828 0 3.414-.586S16 19.886 16 18v-1"
+                      />
+                      <circle cx="12" cy="6" r="4" />
+                    </g>
+                  </svg>
+                </div>
+                <p>Our Experts will examine the request</p>
+              </div>
+              <div class="hiw-step">
+                <div class="hiw-step-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="52"
+                    height="52"
+                    viewBox="0 0 24 24"
+                  >
+                    <g fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path
+                        d="M10.861 3.363C11.368 2.454 11.621 2 12 2s.632.454 1.139 1.363l.13.235c.145.259.217.388.329.473s.252.117.532.18l.254.058c.984.222 1.476.334 1.593.71s-.218.769-.889 1.553l-.174.203c-.19.223-.285.334-.328.472s-.029.287 0 .584l.026.27c.102 1.047.152 1.57-.154 1.803s-.767.02-1.688-.404l-.239-.11c-.261-.12-.392-.18-.531-.18s-.27.06-.531.18l-.239.11c-.92.425-1.382.637-1.688.404s-.256-.756-.154-1.802l.026-.271c.029-.297.043-.446 0-.584s-.138-.25-.328-.472l-.174-.203c-.67-.784-1.006-1.177-.889-1.553s.609-.488 1.593-.71l.254-.058c.28-.063.42-.095.532-.18s.184-.214.328-.473zm8.569 4.319c.254-.455.38-.682.57-.682s.316.227.57.682l.065.117c.072.13.108.194.164.237s.126.058.266.09l.127.028c.492.112.738.167.796.356s-.109.384-.444.776l-.087.101c-.095.112-.143.168-.164.237s-.014.143 0 .292l.013.135c.05.523.076.785-.077.901s-.383.01-.844-.202l-.12-.055c-.13-.06-.196-.09-.265-.09c-.07 0-.135.03-.266.09l-.119.055c-.46.212-.69.318-.844.202c-.153-.116-.128-.378-.077-.901l.013-.135c.014-.15.022-.224 0-.292c-.021-.07-.069-.125-.164-.237l-.087-.101c-.335-.392-.503-.588-.444-.776s.304-.244.796-.356l.127-.028c.14-.032.21-.048.266-.09c.056-.043.092-.108.164-.237zm-16 0C3.685 7.227 3.81 7 4 7s.316.227.57.682l.065.117c.072.13.108.194.164.237s.126.058.266.09l.127.028c.492.112.738.167.797.356c.058.188-.11.384-.445.776l-.087.101c-.095.112-.143.168-.164.237s-.014.143 0 .292l.013.135c.05.523.076.785-.077.901s-.384.01-.844-.202l-.12-.055c-.13-.06-.196-.09-.265-.09c-.07 0-.135.03-.266.09l-.119.055c-.46.212-.69.318-.844.202c-.153-.116-.128-.378-.077-.901l.013-.135c.014-.15.022-.224 0-.292c-.021-.07-.069-.125-.164-.237l-.087-.101c-.335-.392-.503-.588-.445-.776c.059-.189.305-.244.797-.356l.127-.028c.14-.032.21-.048.266-.09c.056-.043.092-.108.164-.237z"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        d="M5 20.388h2.26c1.01 0 2.033.106 3.016.308a14.9 14.9 0 0 0 5.33.118c.868-.14 1.72-.355 2.492-.727c.696-.337 1.549-.81 2.122-1.341c.572-.53 1.168-1.397 1.59-2.075c.364-.582.188-1.295-.386-1.728a1.89 1.89 0 0 0-2.22 0l-1.807 1.365c-.7.53-1.465 1.017-2.376 1.162q-.165.026-.345.047m0 0l-.11.012m.11-.012a1 1 0 0 0 .427-.24a1.49 1.49 0 0 0 .126-2.134a1.9 1.9 0 0 0-.45-.367c-2.797-1.669-7.15-.398-9.779 1.467m9.676 1.274a.5.5 0 0 1-.11.012m0 0a9.3 9.3 0 0 1-1.814.004"
+                      />
+                      <rect width="3" height="8" x="2" y="14" rx="1.5" />
+                    </g>
+                  </svg>
+                </div>
+                <p>We will provide you with a quote</p>
+              </div>
+              <div class="hiw-step">
+                <div class="hiw-step-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="52"
+                    height="52"
+                    viewBox="0 0 24 24"
+                  >
+                    <g fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path
+                        stroke-linecap="round"
+                        d="M14.004 4H9.996C6.218 4 4.33 4 3.156 5.172c-.88.877-1.1 2.154-1.156 4.322c-.007.278.221.5.49.571A2 2 0 0 1 3.986 12c0 .929-.634 1.71-1.494 1.935c-.27.07-.498.292-.49.57c.055 2.17.276 3.446 1.154 4.323M18 4.1c1.309.128 2.189.417 2.845 1.072c.878.877 1.1 2.154 1.155 4.322c.007.278-.221.5-.49.571A2 2 0 0 0 20.014 12c0 .929.634 1.71 1.494 1.935c.27.07.498.292.49.57c-.055 2.17-.276 3.446-1.154 4.323C19.67 20 17.782 20 14.004 20H9.996C8.83 20 7.841 20 7 19.965"
+                      />
+                      <path
+                        d="M11.146 10.023C11.526 9.34 11.716 9 12 9s.474.34.854 1.023l.098.176c.108.194.162.29.246.354c.085.064.19.088.4.135l.19.044c.738.167 1.107.25 1.195.532s-.164.577-.667 1.165l-.13.152c-.143.167-.215.25-.247.354s-.021.215 0 .438l.02.203c.076.785.114 1.178-.115 1.352c-.23.174-.576.015-1.267-.303l-.178-.082c-.197-.09-.295-.135-.399-.135s-.202.045-.399.135l-.178.082c-.691.319-1.037.477-1.267.303s-.191-.567-.115-1.352l.02-.203c.021-.223.032-.334 0-.438s-.104-.187-.247-.354l-.13-.152c-.503-.588-.755-.882-.667-1.165c.088-.282.457-.365 1.195-.532l.19-.044c.21-.047.315-.07.4-.135c.084-.064.138-.16.246-.354z"
+                      />
+                    </g>
+                  </svg>
+                </div>
+                <p>Finalize your Booking</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section class="dest-section">
+      <div style="max-width: 1280px; margin: 0 auto">
+        <div class="dest-header">
+          <div>
+            <h2>Explore Trending Destinations</h2>
+            <p>Find out more about our pre-made travel packages</p>
+          </div>
+          <button class="btn-dark">Find More Packages</button>
+        </div>
+
+        <!-- Slider container -->
+        <div class="dest-grid" id="destGrid">
+          <div class="dest-card" data-index="0">
+            <img
+              src="https://beyondwildplaces.com/wp-content/uploads/2024/02/Things-to-do-in-Ella.jpg"
+              alt="Ella"
+              loading="lazy"
+            />
+            <div class="dest-gradient"></div>
+            <div class="dest-pin">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="1.5"
+                  d="M9.5 10h5M12 12.5v-5m-7 7.716c-.647-1.654-1-3.415-1-5.073C4 5.646 7.582 2 12 2s8 3.646 8 8.143c0 4.462-2.553 9.67-6.537 11.531a3.45 3.45 0 0 1-2.926 0C9.265 21.08 8.138 20.144 7.194 19"
+                />
+              </svg>
+            </div>
+            <div class="dest-info">
+              <h3>Ella</h3>
+              <p>Explore the high lands of Sri Lanka</p>
+            </div>
+          </div>
+          <div class="dest-card" data-index="1">
+            <img
+              src="https://thirdeyetraveller.com/wp-content/uploads/2017/11/IMG_0015.jpg"
+              alt="Mirissa"
+              loading="lazy"
+            />
+            <div class="dest-gradient"></div>
+            <div class="dest-pin">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="1.5"
+                  d="M9.5 10h5M12 12.5v-5m-7 7.716c-.647-1.654-1-3.415-1-5.073C4 5.646 7.582 2 12 2s8 3.646 8 8.143c0 4.462-2.553 9.67-6.537 11.531a3.45 3.45 0 0 1-2.926 0C9.265 21.08 8.138 20.144 7.194 19"
+                />
+              </svg>
+            </div>
+            <div class="dest-info">
+              <h3>Mirissa</h3>
+              <p>Swim with the marine life of southern coast</p>
+            </div>
+          </div>
+          <div class="dest-card" data-index="2">
+            <img
+              src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/a9/70/52/kandy-lake-in-sri-lanka.jpg?w=700&h=400&s=1"
+              alt="Kandy"
+              loading="lazy"
+            />
+            <div class="dest-gradient"></div>
+            <div class="dest-pin">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="1.5"
+                  d="M9.5 10h5M12 12.5v-5m-7 7.716c-.647-1.654-1-3.415-1-5.073C4 5.646 7.582 2 12 2s8 3.646 8 8.143c0 4.462-2.553 9.67-6.537 11.531a3.45 3.45 0 0 1-2.926 0C9.265 21.08 8.138 20.144 7.194 19"
+                />
+              </svg>
+            </div>
+            <div class="dest-info">
+              <h3>Kandy</h3>
+              <p>Explore the heritage of central city</p>
+            </div>
+          </div>
+          <div class="dest-card" data-index="3">
+            <img
+              src="https://lakpura.com/cdn/shop/files/galle_147f8ef7-7d19-4c30-9069-eb59128e1c2c.jpg?v=1655875568&width=3840"
+              alt="Galle"
+              loading="lazy"
+            />
+            <div class="dest-gradient"></div>
+            <div class="dest-pin">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="1.5"
+                  d="M9.5 10h5M12 12.5v-5m-7 7.716c-.647-1.654-1-3.415-1-5.073C4 5.646 7.582 2 12 2s8 3.646 8 8.143c0 4.462-2.553 9.67-6.537 11.531a3.45 3.45 0 0 1-2.926 0C9.265 21.08 8.138 20.144 7.194 19"
+                />
+              </svg>
+            </div>
+            <div class="dest-info">
+              <h3>Galle</h3>
+              <p>Colonial history and beautiful beaches</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider dots (mobile only) -->
+        <div class="dest-slider-dots" id="destDots">
+          <button class="dest-slider-dot active" data-dot="0"></button>
+          <button class="dest-slider-dot" data-dot="1"></button>
+          <button class="dest-slider-dot" data-dot="2"></button>
+          <button class="dest-slider-dot" data-dot="3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="why-section">
+      <div class="why-inner">
+        <div class="why-icons">
+          <div class="why-icon-box">
+            <img src="/public/assets/icons/plane.png" alt="Flights" />
+          </div>
+          <div class="why-icon-box">
+            <img src="/public/assets/icons/insurance.png" alt="Insurance" />
+          </div>
+          <div class="why-icon-box">
+            <img src="/public/assets/icons/briefcase.png" alt="Packages" />
+          </div>
+          <div class="why-icon-box">
+            <img src="/public/assets/icons/passenger.png" alt="Passengers" />
+          </div>
+        </div>
+        <div class="why-text">
+          <h2>Why Choose Us</h2>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas
+            tincidunt dapibus blandit. Aenean suscipit tempus purus non sodales.
+            In ultrices mauris nec diam lacinia, vitae pulvinar justo dignissim.
+            Vestibulum molestie lorem ligula, et consequat nisl ultrices
+            imperdiet.
+          </p>
+          <button class="btn-blue">
+            More About Us
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR REVIEWS -->
+    <section class="reviews-section">
+      <div class="reviews-inner">
+        <div
+          class="reviews-col-left"
+          style="display: flex; flex-direction: column; gap: 1.5rem"
+        >
+          <div class="review-card">
+            <div class="review-platform">
+              <img
+                src="https://play-lh.googleusercontent.com/bfy2rE4Iu_15VyVAujaCtwQkThjUWWZSljcpnX2pdd4tcTO8SoGwrBhcTMwqeYjRlw"
+                alt="TripAdvisor"
+              />
+              <span>On Trip Advisor</span>
+            </div>
+            <div class="review-author">
+              <div class="review-avatar">A</div>
+              <div>
+                <p class="review-name">Aloka Bandara</p>
+                <div class="review-stars">★★★★★</div>
+              </div>
+            </div>
+            <p class="review-text">
+              "The Service was amazing, always friendly and caring had an
+              amazing trip overall highly recommend 10 out of 10"
+            </p>
+          </div>
+          <div class="review-card">
+            <div class="review-platform">
+              <img
+                src="https://play-lh.googleusercontent.com/bfy2rE4Iu_15VyVAujaCtwQkThjUWWZSljcpnX2pdd4tcTO8SoGwrBhcTMwqeYjRlw"
+                alt="TripAdvisor"
+              />
+              <span>On Trip Advisor</span>
+            </div>
+            <div class="review-author">
+              <div class="review-avatar">A</div>
+              <div>
+                <p class="review-name">Aloka Bandara</p>
+                <div class="review-stars">★★★★★</div>
+              </div>
+            </div>
+            <p class="review-text">
+              "The Service was amazing, always friendly and caring had an
+              amazing trip overall highly recommend 10 out of 10"
+            </p>
+          </div>
+        </div>
+
+        <div class="reviews-center">
+          <p class="reviews-eyebrow">Find Out What People talk about us</p>
+          <h2 class="reviews-heading">OUR REVIEWS</h2>
+          <p class="reviews-sub">
+            Check out what our clients loved about their vacations. Collected
+            via their online reviews and success stories.
+          </p>
+          <div class="reviews-logos">
+            <img
+              src="https://play-lh.googleusercontent.com/bfy2rE4Iu_15VyVAujaCtwQkThjUWWZSljcpnX2pdd4tcTO8SoGwrBhcTMwqeYjRlw"
+              alt="TripAdvisor"
+            />
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVZEZ6fa7bPwCI4HE5583rhd3qiFNmf6kiPg&s"
+              alt="Google"
+            />
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg"
+              alt="Facebook"
+            />
+          </div>
+          <button class="btn-black">Read Our Success Stories</button>
+        </div>
+
+        <div
+          class="reviews-col-right"
+          style="display: flex; flex-direction: column; gap: 1.5rem"
+        >
+          <div class="review-card">
+            <div class="review-platform">
+              <img
+                src="https://play-lh.googleusercontent.com/bfy2rE4Iu_15VyVAujaCtwQkThjUWWZSljcpnX2pdd4tcTO8SoGwrBhcTMwqeYjRlw"
+                alt="TripAdvisor"
+              />
+              <span>On Trip Advisor</span>
+            </div>
+            <div class="review-author">
+              <div class="review-avatar">A</div>
+              <div>
+                <p class="review-name">Aloka Bandara</p>
+                <div class="review-stars">★★★★★</div>
+              </div>
+            </div>
+            <p class="review-text">
+              "The Service was amazing, always friendly and caring had an
+              amazing trip overall highly recommend 10 out of 10"
+            </p>
+          </div>
+          <div class="review-card">
+            <div class="review-platform">
+              <img
+                src="https://play-lh.googleusercontent.com/bfy2rE4Iu_15VyVAujaCtwQkThjUWWZSljcpnX2pdd4tcTO8SoGwrBhcTMwqeYjRlw"
+                alt="TripAdvisor"
+              />
+              <span>On Trip Advisor</span>
+            </div>
+            <div class="review-author">
+              <div class="review-avatar">A</div>
+              <div>
+                <p class="review-name">Aloka Bandara</p>
+                <div class="review-stars">★★★★★</div>
+              </div>
+            </div>
+            <p class="review-text">
+              "The Service was amazing, always friendly and caring had an
+              amazing trip overall highly recommend 10 out of 10"
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // ── CURRENCY DROPDOWN ──
+      const currBtn = document.getElementById("currencyButton");
+      const currDrop = document.getElementById("currencyDropdown");
+      const currText = document.getElementById("currencyText");
+      currBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        currDrop.classList.toggle("open");
+      });
+      document.querySelectorAll(".currency-item").forEach((item) => {
+        item.addEventListener("click", (e) => {
+          e.preventDefault();
+          currText.textContent = item.textContent.trim();
+          currDrop.classList.remove("open");
+        });
+      });
+      document.addEventListener("click", () =>
+        currDrop.classList.remove("open"),
+      );
+
+      // ── HAMBURGER DRAWER ──
+      document
+        .getElementById("menuToggle")
+        .addEventListener("click", () =>
+          document.getElementById("navDrawer").classList.add("open"),
+        );
+      document
+        .getElementById("drawerClose")
+        .addEventListener("click", () =>
+          document.getElementById("navDrawer").classList.remove("open"),
+        );
+      document
+        .getElementById("drawerOverlay")
+        .addEventListener("click", () =>
+          document.getElementById("navDrawer").classList.remove("open"),
+        );
+
+      // ── QUOTE FORM (desktop) ──
+      document.getElementById("quoteForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const btn = document.querySelector('[form="quoteForm"]');
+        const orig = btn.textContent;
+        btn.textContent = "✓ Sent!";
+        btn.style.background = "#177a00";
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.style.background = "";
+          e.target.reset();
+        }, 3000);
+      });
+
+      // ── QUOTE FORM (mobile) ──
+      document
+        .getElementById("quoteFormMobile")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+          const btn = document.querySelector('[form="quoteFormMobile"]');
+          const orig = btn.textContent;
+          btn.textContent = "✓ Sent!";
+          btn.style.background = "#177a00";
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.style.background = "";
+            e.target.reset();
+          }, 3000);
+        });
+
+      // ── SIDE QUOTE PANEL ──
+      function openSideQuote() {
+        document.getElementById("sideQuotePanel").classList.add("open");
+        document.getElementById("sideQuoteOverlay").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeSideQuote() {
+        document.getElementById("sideQuotePanel").classList.remove("open");
+        document.getElementById("sideQuoteOverlay").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      document
+        .getElementById("sideQuoteBtn")
+        .addEventListener("click", openSideQuote);
+      document
+        .getElementById("sideQuoteClose")
+        .addEventListener("click", closeSideQuote);
+      document
+        .getElementById("sideQuoteOverlay")
+        .addEventListener("click", closeSideQuote);
+
+      document
+        .getElementById("sideQuoteForm")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+          const btn = e.target.querySelector(".side-quote-submit");
+          btn.textContent = "✓ Request Sent!";
+          btn.style.background = "#177a00";
+          setTimeout(() => {
+            btn.textContent = "Submit Request";
+            btn.style.background = "";
+            e.target.reset();
+            closeSideQuote();
+          }, 2500);
+        });
+
+      // ── DESTINATION SLIDER DOTS (mobile) ──
+      const destGrid = document.getElementById("destGrid");
+      const dots = document.querySelectorAll(".dest-slider-dot");
+
+      function updateDots() {
+        if (window.innerWidth > 520) return;
+        const cards = destGrid.querySelectorAll(".dest-card");
+        const scrollLeft = destGrid.scrollLeft;
+        const cardWidth = cards[0]?.offsetWidth + 16 || 1; // card + gap
+        const active = Math.round(scrollLeft / cardWidth);
+        dots.forEach((d, i) => d.classList.toggle("active", i === active));
+      }
+
+      destGrid.addEventListener("scroll", updateDots, { passive: true });
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          if (window.innerWidth > 520) return;
+          const idx = parseInt(dot.dataset.dot);
+          const cards = destGrid.querySelectorAll(".dest-card");
+          const cardWidth = cards[0]?.offsetWidth + 16 || 0;
+          destGrid.scrollTo({ left: idx * cardWidth, behavior: "smooth" });
+        });
+      });
+    </script>
+  </body>
+</html>

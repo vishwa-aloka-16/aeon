@@ -1,0 +1,23 @@
+[
+  {
+    "id": "news-001",
+    "title": "Best seasons to visit the UK",
+    "date": "2026-01-28",
+    "image": "/assets/images/news/uk-season.jpg",
+    "excerpt": "A quick guide to weather, events, and the best months for families and couples."
+  },
+  {
+    "id": "news-002",
+    "title": "India travel checklist for first-timers",
+    "date": "2026-01-10",
+    "image": "/assets/images/news/india-checklist.jpg",
+    "excerpt": "Visas, packing tips, and must-know local etiquette\u2014kept simple."
+  },
+  {
+    "id": "news-003",
+    "title": "Germany Rhine Valley: what not to miss",
+    "date": "2025-12-20",
+    "image": "/assets/images/news/rhine.jpg",
+    "excerpt": "Scenic cruise tips, castle viewpoints, and cozy towns to add to your plan."
+  }
+]
